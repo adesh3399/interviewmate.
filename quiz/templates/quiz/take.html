@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block title %}{{ attempt.category.name }} test{% endblock %}
+{% block content %}
+<form method="post" id="quiz">{% csrf_token %}
+<div class="sticky-bar">
+  <div class="row between">
+    <div><b>{{ attempt.category.icon }} {{ attempt.category.name }}</b> <span class="muted small">· {{ attempt.total }} questions · {{ limit_minutes }} min</span></div>
+    <div class="row"><span class="muted small"><span id="answered">0</span>/{{ attempt.total }} answered</span><span class="timer" id="timer">--:--</span></div>
+  </div>
+  <div class="progress" style="margin-top:.6rem"><span id="bar"></span></div>
+  <div class="dots">{% for a in answers %}<button type="button" class="dotq" data-i="{{ a.question_id }}">{{ forloop.counter }}</button>{% endfor %}</div>
+</div>
+{% for a in answers %}
+  <div class="card q-card reveal" id="q{{ a.question_id }}"><div class="row between"><span class="badge {{ a.question.difficulty }}">{{ a.question.get_difficulty_display }}</span><span class="muted small">Question {{ forloop.counter }}</span></div>
+    <p class="q-text" style="margin-top:.6rem">{{ a.question.text }}</p>
+    {% for o in a.question.shuffled_options %}
+      <label class="opt"><input type="radio" name="q{{ a.question_id }}" value="{{ o.pk }}"><span>{{ o.text }}</span></label>
+    {% endfor %}
+    <button type="button" class="btn link sm clear" data-q="{{ a.question_id }}">Clear answer</button>
+  </div>
+{% endfor %}
+<div class="row between"><span class="muted small">You can leave questions blank. Unanswered questions score 0.</span><button class="btn" type="submit" id="submit">Submit test ✓</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+(function(){
+  const form=document.getElementById('quiz'),total={{ attempt.total }};let left={{ seconds_left }};
+  const timer=document.getElementById('timer'),bar=document.getElementById('bar'),ans=document.getElementById('answered');
+  function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+  function refresh(){let n=0;document.querySelectorAll('.dotq').forEach(d=>{const done=!!form.querySelector('input[name=q'+d.dataset.i+']:checked');d.classList.toggle('done',done);n+=done;});
+    ans.textContent=n;bar.style.width=(n*100/total)+'%';}
+  form.addEventListener('change',refresh);refresh();
+  document.querySelectorAll('.dotq').forEach(d=>d.addEventListener('click',()=>document.getElementById('q'+d.dataset.i).scrollIntoView({behavior:'smooth',block:'start'})));
+  document.querySelectorAll('.clear').forEach(b=>b.addEventListener('click',()=>{form.querySelectorAll('input[name=q'+b.dataset.q+']').forEach(i=>i.checked=false);refresh();}));
+  let submitted=false;form.addEventListener('submit',()=>{submitted=true;});
+  const tick=()=>{timer.textContent=fmt(left);timer.classList.toggle('low',left<=30);
+    if(left<=0&&!submitted){submitted=true;timer.textContent='00:00';form.submit();return;}left--;};
+  tick();setInterval(tick,1000);
+  window.addEventListener('beforeunload',e=>{if(!submitted){e.preventDefault();e.returnValue='';}});
+})();
+</script>{% endblock %}

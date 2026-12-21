@@ -1,0 +1,89 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card hello reveal" style="padding:1.6rem">
+  <div class="row between">
+    <div><span class="pill">Level {{ level.number }} · {{ level.title }}</span>
+      <h1 style="margin:.6rem 0 .2rem;font-size:1.9rem">{{ greeting }}, {{ user.first_name|default:user.username }}! 👋</h1>
+      <p style="opacity:.9;margin:0">{% if streak %}🔥 You are on a <b>{{ streak }}-day</b> streak. Keep it going!{% else %}Start a streak today: finish any activity to light the flame.{% endif %}</p></div>
+    <div style="min-width:260px;flex:1;max-width:380px">
+      <div class="row between small"><b>⚡ <span data-count="{{ xp }}">0</span> XP</b><span>{{ level.to_next }} XP to level {{ level.number|add:1 }}</span></div>
+      <div class="progress" style="margin:.4rem 0 1rem"><span data-w="{{ level.progress }}"></span></div>
+      <div class="row between small"><b>🎯 Daily goal</b><span>{{ goal.done }} / {{ goal.target }} activities today</span></div>
+      <div class="progress" style="margin-top:.4rem"><span data-w="{{ goal.pct }}"></span></div></div>
+  </div>
+</div>
+
+<div class="grid g4">
+  <div class="card stat hover reveal"><span class="ico">📝</span><div class="num" data-count="{{ tests_taken }}">0</div><div class="lbl">Tests taken</div></div>
+  <div class="card stat hover reveal"><span class="ico">🎯</span><div class="num">{% if overall is not None %}<span data-count="{{ overall }}" data-suffix="%">0</span>{% else %}—{% endif %}</div><div class="lbl">Average score</div></div>
+  <div class="card stat hover reveal"><span class="ico">💻</span><div class="num"><span data-count="{{ problems_solved }}">0</span><span class="muted" style="font-size:1rem"> / {{ problems_total }}</span></div><div class="lbl">Problems solved</div></div>
+  <div class="card stat hover reveal"><span class="ico">🎤</span><div class="num" data-count="{{ interviews_done }}">0</div><div class="lbl">Mock interviews</div></div>
+</div>
+
+<div class="grid g2">
+  <div class="card reco reveal"><div class="row"><span style="font-size:2.4rem">{{ reco.icon }}</span><div><div class="small muted"><b>RECOMMENDED NEXT</b></div><h3 style="margin:0">{{ reco.title }}</h3></div></div>
+    <p class="muted" style="margin-top:.6rem">{{ reco.text }}</p><a class="btn" href="{{ reco.url }}">{{ reco.cta }} →</a></div>
+  <div class="card reveal"><h3>⚡ Quick start</h3><div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <a class="card hover center" style="margin:0;padding:.9rem .4rem" href="{% url 'quiz:topics' %}"><div style="font-size:1.6rem">📝</div><b class="small">Test</b></a>
+    <a class="card hover center" style="margin:0;padding:.9rem .4rem" href="{% url 'coding:list' %}"><div style="font-size:1.6rem">💻</div><b class="small">Code</b></a>
+    <a class="card hover center" style="margin:0;padding:.9rem .4rem" href="{% url 'interviews:home' %}"><div style="font-size:1.6rem">🎤</div><b class="small">Interview</b></a></div>
+    <p class="small muted" style="margin:.8rem 0 0">Best streak: <b>{{ best_streak }} day{{ best_streak|pluralize }}</b> · Badges: <b>{{ badges_earned }}/{{ badges|length }}</b></p></div>
+</div>
+
+<div class="card reveal">
+  <div class="tabs" id="tabs"><button class="tab active" data-p="skills">🕸️ Skills</button><button class="tab" data-p="trend">📈 Progress</button><button class="tab" data-p="coding">💻 Coding</button><button class="tab" data-p="activity">🗓️ Activity</button></div>
+  <div class="tabpane active" id="skills">
+    {% if skills %}<div class="grid g2"><div><canvas id="radar" height="260"></canvas></div>
+      <div>{% for s in skills %}<div style="margin-bottom:.8rem"><div class="row between small"><b>{{ s.icon }} {{ s.name }}</b><span>{{ s.avg }}% avg · best {{ s.best }}% · {{ s.n }} test{{ s.n|pluralize }}</span></div>
+        <div class="progress"><span data-w="{{ s.avg }}"></span></div></div>{% endfor %}</div></div>
+    {% else %}<p class="muted center" style="padding:2rem">Take a test to see your skill radar here.</p>{% endif %}
+  </div>
+  <div class="tabpane" id="trend">
+    {% if charts.trend %}<div class="row" style="margin-bottom:.6rem"><b class="small">Show:</b><select id="trendTopic" class="input"><option value="">All topics</option>{% for t in charts.topics %}<option>{{ t }}</option>{% endfor %}</select></div><canvas id="trendChart" height="110"></canvas>
+    {% else %}<p class="muted center" style="padding:2rem">Your score history will appear after your first test.</p>{% endif %}
+  </div>
+  <div class="tabpane" id="coding">
+    <div class="grid g2"><div style="max-width:280px;margin:auto"><canvas id="levels"></canvas></div>
+      <div><h3>{{ problems_solved }} of {{ problems_total }} solved</h3><div class="progress"><span data-w="{% widthratio problems_solved problems_total 100 %}"></span></div>
+        <p class="muted" style="margin-top:.8rem">Easy problems build speed, medium ones build patterns, and hard ones are what interviewers love.</p><a class="btn sm" href="{% url 'coding:list' %}">Solve a problem →</a></div></div>
+  </div>
+  <div class="tabpane" id="activity"><p class="small muted">Your last 12 weeks. Hover a square for details.</p>
+    <div class="heat">{% for h in heat %}<i class="l{{ h.level }}" title="{{ h.date }}: {{ h.count }} activit{{ h.count|pluralize:'y,ies' }}"></i>{% endfor %}</div>
+    <div class="row small muted" style="margin-top:.4rem">Less <i class="heat-key"></i> More</div></div>
+</div>
+
+<div class="grid g2">
+  <div class="card reveal"><h3>🏆 Achievements <span class="badge">{{ badges_earned }}/{{ badges|length }}</span></h3>
+    <div class="badges">{% for b in badges %}<div class="award {% if not b.earned %}locked{% endif %}" title="{{ b.desc }}"><div class="ico">{{ b.icon }}</div><b>{{ b.title }}</b><span class="small muted">{{ b.desc }}</span></div>{% endfor %}</div></div>
+  <div class="card reveal"><h3>🕘 Recent activity</h3>
+    {% if feed %}<ul class="timeline">{% for f in feed %}<li><span class="dot">{{ f.icon }}</span><div><a href="{{ f.url }}"><b>{{ f.text }}</b></a><div class="small muted">{{ f.when|timesince }} ago</div></div></li>{% endfor %}</ul>
+    {% else %}<p class="muted center" style="padding:2rem">No activity yet. Your first test, problem or interview will show up here.</p>{% endif %}</div>
+</div>
+{{ charts|json_script:"charts" }}
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const C=JSON.parse(document.getElementById('charts').textContent);let radar,trend,levels;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function build(){
+  if(!window.Chart)return;Chart.defaults.color=css('--muted');Chart.defaults.borderColor=css('--line');
+  [radar,trend,levels].forEach(c=>c&&c.destroy());
+  const r=document.getElementById('radar');
+  if(r&&C.radar.labels.length)radar=new Chart(r,{type:'radar',data:{labels:C.radar.labels,datasets:[{data:C.radar.values,backgroundColor:'rgba(99,102,241,.25)',borderColor:'#6366f1',pointBackgroundColor:'#ec4899',borderWidth:2}]},
+    options:{scales:{r:{min:0,max:100,ticks:{stepSize:25,backdropColor:'transparent'},grid:{color:css('--line')},angleLines:{color:css('--line')}}},plugins:{legend:{display:false}}}});
+  const t=document.getElementById('trendChart');
+  if(t){const sel=document.getElementById('trendTopic').value;const pts=C.trend.filter(p=>!sel||p.topic===sel);
+    trend=new Chart(t,{type:'line',data:{labels:pts.map(p=>p.label),datasets:[{data:pts.map(p=>p.value),borderColor:'#6366f1',backgroundColor:'rgba(99,102,241,.15)',fill:true,tension:.35,pointRadius:4,pointBackgroundColor:'#ec4899'}]},
+      options:{scales:{y:{min:0,max:100}},plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:c=>pts[c.dataIndex].topic}}}}});}
+  const l=document.getElementById('levels');
+  levels=new Chart(l,{type:'doughnut',data:{labels:C.levels.labels,datasets:[{data:C.levels.solved,backgroundColor:['#22c55e','#f59e0b','#ef4444'],borderWidth:0},]},
+    options:{cutout:'65%',plugins:{legend:{position:'bottom'},title:{display:true,text:'Solved by difficulty'}}}});
+}
+const tabs=document.getElementById('tabs');
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tabs.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.p));
+  document.querySelectorAll('.tabpane.active .progress>span[data-w]').forEach(s=>{const w=s.dataset.w;s.style.width=0;requestAnimationFrame(()=>s.style.width=w+'%');});build();});
+const sel=document.getElementById('trendTopic');sel&&sel.addEventListener('change',build);
+document.addEventListener('themechange',build);window.addEventListener('load',build);
+</script>
+<style>.heat-key{display:inline-block;width:70px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--surface-2),#c7d2fe,#6366f1,#4338ca)}</style>{% endblock %}

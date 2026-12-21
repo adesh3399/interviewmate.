@@ -1,0 +1,42 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}InterviewMate{% endblock %} · InterviewMate</title>
+<script>try{var t=localStorage.getItem("im-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<nav class="nav"><div class="container">
+  <a class="brand" href="{% url 'dashboard:landing' %}"><span class="logo">IM</span>InterviewMate</a>
+  <button class="icon-btn nav-toggle" aria-label="Menu">☰</button>
+  <div class="menu">
+  {% with app=request.resolver_match.app_name %}
+    {% if user.is_authenticated %}
+      <a class="link {% if app == 'dashboard' and request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'dashboard:home' %}">📊 Dashboard</a>
+      <a class="link {% if app == 'quiz' %}active{% endif %}" href="{% url 'quiz:topics' %}">📝 Tests</a>
+      <a class="link {% if app == 'coding' %}active{% endif %}" href="{% url 'coding:list' %}">💻 Coding</a>
+      <a class="link {% if app == 'interviews' %}active{% endif %}" href="{% url 'interviews:home' %}">🎤 Mock Interview</a>
+      {% if user.is_staff %}<a class="link" href="{% url 'admin:index' %}">⚙️ Admin</a>{% endif %}
+    {% endif %}
+  {% endwith %}
+  </div>
+  <button class="icon-btn" data-theme-toggle title="Toggle theme" aria-label="Toggle theme">🌙</button>
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost sm" type="submit">Log out</button></form>
+  {% else %}
+    <a class="btn ghost sm" href="{% url 'login' %}">Log in</a>
+    <a class="btn sm" href="{% url 'register' %}">Sign up</a>
+  {% endif %}
+</div></nav>
+
+<div class="toasts">{% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}</div>
+
+{% block body %}
+<main class="container">{% block content %}{% endblock %}</main>
+<footer><div class="container row between"><span>© InterviewMate · Practise. Perform. Get hired.</span><span>Built with adesh jawale</span></div></footer>
+{% endblock %}
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

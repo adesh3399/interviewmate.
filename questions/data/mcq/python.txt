@@ -1,0 +1,100 @@
+Which keyword is used to define a function in Python? @@ def @@ func @@ function @@ define
+What is the output of print(2 ** 3)? @@ 8 @@ 6 @@ 9 @@ 23
+What does len("hello") return? @@ 5 @@ 4 @@ 6 @@ It raises an error
+Which of these data types is immutable? @@ tuple @@ list @@ dict @@ set
+What is the output of print(10 // 3)? @@ 3 @@ 3.33 @@ 4 @@ 1
+What is the output of print(10 % 3)? @@ 1 @@ 3 @@ 0 @@ 10
+Which function converts the string "42" into an integer? @@ int() @@ str() @@ float() @@ chr()
+What is the output of print("ab" * 3)? @@ ababab @@ ab3 @@ 3ab @@ It raises an error
+How do you start a single-line comment in Python? @@ # @@ // @@ -- @@ /*
+Which list method adds an item at the end of the list? @@ append() @@ add() @@ push() @@ insert_end()
+What is the output of print(bool(0))? @@ False @@ True @@ 0 @@ None
+What is the output of print(bool("False"))? @@ True @@ False @@ None @@ It raises an error
+Which keyword exits a loop immediately? @@ break @@ continue @@ pass @@ exit
+Which keyword skips the rest of the current loop iteration? @@ continue @@ break @@ next @@ skip
+What does the pass statement do? @@ Nothing; it is a placeholder @@ Exits the program @@ Skips the loop iteration @@ Raises an exception
+What is the output of print(list(range(3)))? @@ [0, 1, 2] @@ [1, 2, 3] @@ [0, 1, 2, 3] @@ (0, 1, 2)
+Which numbers does range(2, 10, 3) generate? @@ 2, 5, 8 @@ 2, 4, 6, 8 @@ 3, 6, 9 @@ 2, 5, 8, 11
+What is the output of print("Hello"[1])? @@ e @@ H @@ l @@ It raises an error
+What is the output of print("Python"[-1])? @@ n @@ P @@ o @@ It raises an error
+What is the output of print("Python"[1:4])? @@ yth @@ Pyt @@ ytho @@ yt
+What is the output of print("hello".upper())? @@ HELLO @@ hello @@ Hello @@ It raises an error
+Which string method removes whitespace from both ends? @@ strip() @@ trim() @@ clean() @@ cut()
+What does "a,b,c".split(",") return? @@ ['a', 'b', 'c'] @@ 'abc' @@ ('a', 'b', 'c') @@ ['a,b,c']
+What does ",".join(["a", "b"]) return? @@ 'a,b' @@ ['a,b'] @@ 'a b' @@ 'ab,'
+Which built-in collection stores key-value pairs? @@ dict @@ list @@ tuple @@ set
+Which call returns a default of 0 when the key "k" is missing from dict d? @@ d.get("k", 0) @@ d["k", 0] @@ d.fetch("k", 0) @@ d.safe("k", 0)
+What is the output of print({1, 2, 2, 3})? @@ {1, 2, 3} @@ {1, 2, 2, 3} @@ [1, 2, 3] @@ It raises an error
+What is the output of print(3 == 3.0)? @@ True @@ False @@ None @@ It raises an error
+What is the difference between == and is? @@ == compares values; is compares object identity @@ == compares identity; is compares values @@ They are exactly the same @@ is works only with numbers
+What is the output of print(type(5 / 2))? @@ <class 'float'> @@ <class 'int'> @@ <class 'double'> @@ <class 'number'>
+What is the output of print(round(3.14159, 2))? @@ 3.14 @@ 3.1 @@ 3.15 @@ 3.142
+Which function returns the largest item in an iterable? @@ max() @@ big() @@ top() @@ highest()
+What does sorted([3, 1, 2]) return? @@ [1, 2, 3] @@ None @@ (1, 2, 3) @@ [3, 2, 1]
+What does list.sort() return? @@ None @@ The sorted list @@ A new list @@ True
+What is the output of print([1, 2, 3][::-1])? @@ [3, 2, 1] @@ [1, 2, 3] @@ [3, 2] @@ It raises an error
+What is a lambda function? @@ An anonymous function limited to one expression @@ A loop construct @@ A class method @@ A module
+What does *args allow in a function definition? @@ Any number of positional arguments @@ Keyword arguments only @@ A pointer to memory @@ Multiplication of arguments
+What does **kwargs collect? @@ Extra keyword arguments as a dict @@ Extra positional arguments @@ A list of keys @@ A tuple of values
+What does a function without a return statement return? @@ None @@ 0 @@ An empty string @@ False
+Which keyword is used to catch exceptions? @@ except @@ catch @@ rescue @@ handle
+Which block runs whether or not an exception occurred? @@ finally @@ else @@ always @@ ensure
+What does the raise statement do? @@ Triggers an exception @@ Increases a value @@ Ends a loop @@ Imports a module
+Which exception is raised on division by zero? @@ ZeroDivisionError @@ ValueError @@ ArithmeticOverflow @@ DivideError
+Which error does int("abc") raise? @@ ValueError @@ TypeError @@ SyntaxError @@ NameError
+Which error is raised when a missing key is read with d["x"]? @@ KeyError @@ IndexError @@ ValueError @@ AttributeError
+When is an IndexError raised? @@ When a list index is out of range @@ When a dict key is missing @@ When a type is wrong @@ When syntax is invalid
+Which module provides random number generation? @@ random @@ rand @@ numbers @@ chance
+How do you open a file for reading? @@ open("f.txt", "r") @@ read("f.txt") @@ file("f.txt") @@ open.read("f.txt")
+Why is with open(...) preferred? @@ It closes the file automatically @@ It makes the file faster @@ It encrypts the file @@ It copies the file
+What is the value of [x * x for x in range(3)]? @@ [0, 1, 4] @@ [1, 4, 9] @@ [0, 1, 2] @@ [0, 2, 4]
+What does enumerate(["a", "b"]) yield? @@ (0, 'a'), (1, 'b') @@ ('a', 0), ('b', 1) @@ 'a', 'b' @@ 0, 1
+What does zip([1, 2], ["a", "b"]) pair up? @@ (1, 'a'), (2, 'b') @@ (1, 2), ('a', 'b') @@ [1, 'a', 2, 'b'] @@ It raises an error
+Which keyword turns a function into a generator? @@ yield @@ return @@ generate @@ next
+What does __init__ do in a class? @@ Initializes a new object @@ Deletes an object @@ Imports modules @@ Defines a loop
+What is self in a method? @@ A reference to the current instance @@ A keyword for the class @@ A global variable @@ The parent class
+How do you make class B inherit from class A? @@ class B(A): @@ class B extends A: @@ class B inherits A: @@ class B -> A:
+What does super() do? @@ Gives access to the parent class @@ Creates a superclass @@ Deletes a parent class @@ Imports a super module
+What is a decorator? @@ A function that wraps and modifies another function @@ A comment style @@ A loop type @@ A data type
+Which symbol applies a decorator? @@ @ @@ # @@ $ @@ &
+Which expression creates an empty set? @@ set() @@ {} @@ [] @@ ()
+What does {} create? @@ An empty dictionary @@ An empty set @@ An empty list @@ An empty tuple
+What is the output of print(len({"a": 1, "b": 2}))? @@ 2 @@ 1 @@ 3 @@ 4
+What is the output of print("abc".find("c"))? @@ 2 @@ 3 @@ 1 @@ -1
+What does "abc".find("z") return? @@ -1 @@ None @@ 0 @@ It raises an error
+What does str.replace("a", "b") do? @@ Returns a new string with the replacements @@ Modifies the string in place @@ Deletes the characters @@ Returns a list
+Strings in Python are: @@ Immutable @@ Mutable @@ Fixed-size arrays @@ Lists of bytes
+Which function reads a line of user input? @@ input() @@ scanf() @@ read() @@ get()
+What type does input() return? @@ str @@ int @@ float @@ bool
+What is the output of print(5 > 3 and 2 > 4)? @@ False @@ True @@ None @@ It raises an error
+What is the output of print(not True)? @@ False @@ True @@ None @@ 0
+Which operator performs floor division? @@ // @@ / @@ % @@ **
+What is PEP 8? @@ Python's style guide @@ A Python version @@ A package manager @@ A testing library
+What does pip do? @@ Installs Python packages @@ Compiles Python code @@ Runs unit tests @@ Formats code
+Why use a virtual environment? @@ To isolate project dependencies @@ To speed up code @@ To run Python online @@ To debug code
+Which command creates a virtual environment named env? @@ python -m venv env @@ python venv env @@ pip venv env @@ python -v env
+What does if __name__ == "__main__" check? @@ Whether the file is being run directly @@ Whether the file is imported @@ Whether main() exists @@ The Python version
+What is the output of print(type(None))? @@ <class 'NoneType'> @@ <class 'None'> @@ <class 'null'> @@ <class 'void'>
+What does isinstance(5, int) return? @@ True @@ False @@ int @@ None
+Which built-in type is ordered, mutable and allows duplicates? @@ list @@ set @@ tuple @@ frozenset
+What does list.pop() do when called without arguments? @@ Removes and returns the last item @@ Removes the first item @@ Clears the list @@ Returns None without removing
+What does list.insert(0, x) do? @@ Inserts x at the beginning @@ Appends x @@ Replaces the first item @@ Removes x
+What does list.remove(x) do? @@ Removes the first occurrence of x @@ Removes the item at index x @@ Removes all occurrences of x @@ Returns x
+What is the output of print(sum([1, 2, 3]))? @@ 6 @@ 123 @@ 5 @@ It raises an error
+What is a shallow copy? @@ A copy of the container that shares nested objects @@ A recursive copy of everything @@ A reference to the same object @@ A deleted original
+Which module provides deepcopy()? @@ copy @@ clone @@ dupe @@ memory
+How do you write a tuple containing a single item 5? @@ (5,) @@ (5) @@ [5] @@ {5}
+What is the output of print(type((5)))? @@ <class 'int'> @@ <class 'tuple'> @@ <class 'list'> @@ <class 'str'>
+What is the Global Interpreter Lock (GIL)? @@ A mutex that lets one thread run Python bytecode at a time @@ A network lock @@ A file lock @@ A memory manager
+What does the global keyword do inside a function? @@ Lets the function assign to a global variable @@ Creates a constant @@ Imports a variable @@ Deletes a variable
+When does the else clause of a for loop run? @@ When the loop finishes without hitting break @@ When the loop hits break @@ Always @@ Never
+What is the output?\nx = [1, 2, 3]\ny = x\ny.append(4)\nprint(x) @@ [1, 2, 3, 4] @@ [1, 2, 3] @@ [4] @@ It raises an error
+What is the output?\nfor i in range(3):\n    print(i, end=" ") @@ 0 1 2 @@ 1 2 3 @@ 0 1 2 3 @@ 0, 1, 2
+What is the output?\ndef f(a, b=2):\n    return a + b\nprint(f(1)) @@ 3 @@ 2 @@ 1 @@ It raises an error
+What is the output?\nprint([i * 2 for i in range(4) if i % 2 == 0]) @@ [0, 4] @@ [0, 2, 4, 6] @@ [2, 6] @@ [0, 2]
+What is the output?\ns = "abc"\nprint(s[::-1]) @@ cba @@ abc @@ acb @@ bca
+What is the output?\nt = (1, 2, 3)\nprint(t[1:]) @@ (2, 3) @@ (1, 2) @@ [2, 3] @@ 2
+What is the output of print(any([0, "", 3]))? @@ True @@ False @@ 3 @@ None
+What is the output of print(all([1, 2, 0]))? @@ False @@ True @@ 0 @@ None
+What is the output of print(list(map(lambda x: x + 1, [1, 2])))? @@ [2, 3] @@ [1, 2] @@ [(2), (3)] @@ It raises an error
+What is the output of print(" ".join(["a", "b"]))? @@ a b @@ ab @@ ['a', 'b'] @@ a,b

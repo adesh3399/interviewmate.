@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block title %}Tests{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Choose a topic <span class="gradient-text">&amp; test yourself</span></h1>
+  <p class="muted">{{ total_questions }} questions across {{ groups|length }} categories. Each test has a timer (1 minute per question).</p></div>
+  <input id="q" class="search" type="search" placeholder="🔍  Search topics (e.g. Java, SQL)...">
+</div>
+<div class="chips" id="chips"><button class="chip active" data-k="all">All</button>
+  {% for g in groups %}<button class="chip" data-k="{{ g.key }}">{{ g.icon }} {{ g.label }}</button>{% endfor %}</div>
+<div class="row" style="margin-bottom:1rem"><b>Questions per test:</b>
+  <select id="count" class="input">{% for n in sizes %}<option value="{{ n }}" {% if n == 10 %}selected{% endif %}>{{ n }} questions</option>{% endfor %}</select></div>
+{% for g in groups %}
+<section data-group="{{ g.key }}">
+  <h2 class="section-title">{{ g.icon }} {{ g.label }}</h2>
+  <div class="grid g3">
+  {% for c in g.items %}
+    <div class="card hover topic-card reveal" data-name="{{ c.name|lower }}">
+      <div class="row between"><div class="ico">{{ c.icon }}</div>{% if c.best is not None %}<span class="badge ok">Best {{ c.best }}%</span>{% endif %}</div>
+      <h3 style="margin-top:.7rem">{{ c.name }}</h3>
+      <p class="muted small">{{ c.description }}</p>
+      <div class="row between"><span class="small muted"><b>{{ c.n }}</b> questions</span>
+      <form method="post" action="{% url 'quiz:start' c.slug %}">{% csrf_token %}<input type="hidden" name="count" class="count-input" value="10"><button class="btn sm" type="submit">Start test →</button></form></div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% empty %}<p class="muted">No questions yet. Run <code>python manage.py seed_data</code> or add some in the admin panel.</p>{% endfor %}
+{% endblock %}
+{% block scripts %}<script>
+const q=document.getElementById('q'),chips=document.getElementById('chips'),cnt=document.getElementById('count');let kind='all';
+function apply(){const term=q.value.trim().toLowerCase();
+  document.querySelectorAll('[data-group]').forEach(s=>{let any=false;
+    s.querySelectorAll('[data-name]').forEach(c=>{const ok=(kind==='all'||s.dataset.group===kind)&&c.dataset.name.includes(term);c.style.display=ok?'':'none';any=any||ok;});
+    s.style.display=any?'':'none';});}
+q.addEventListener('input',apply);
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');kind=b.dataset.k;apply();});
+function syncCount(){document.querySelectorAll('.count-input').forEach(i=>i.value=cnt.value);}cnt.addEventListener('change',syncCount);syncCount();
+</script>{% endblock %}

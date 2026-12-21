@@ -1,0 +1,323 @@
+## Python
+What are the key features of Python? @@ Python is interpreted, dynamically typed, readable and has a huge standard library. It supports multiple paradigms: procedural, object-oriented and functional.
+What is the difference between a list and a tuple? @@ Lists are mutable and tuples are immutable. Tuples are hashable when their items are, so they can be dictionary keys, and are slightly faster and safer for fixed data.
+Explain mutable and immutable types with examples. @@ Mutable objects can change after creation (list, dict, set); immutable objects cannot (int, str, tuple, frozenset). Changing an immutable value creates a new object.
+How does Python manage memory? @@ Python uses a private heap, reference counting and a cyclic garbage collector. When an object's reference count reaches zero its memory is freed.
+What is the difference between a shallow copy and a deep copy? @@ A shallow copy copies the outer container but shares nested objects; a deep copy recursively copies everything. Use copy.copy() and copy.deepcopy().
+What are *args and **kwargs? @@ *args collects extra positional arguments into a tuple and **kwargs collects extra keyword arguments into a dict. They make functions flexible.
+What is a decorator and when would you use one? @@ A decorator is a function that wraps another function to add behavior without changing its code, such as logging, timing, caching or authentication checks.
+What is a generator and how is it different from a list? @@ A generator produces values lazily with yield, one at a time, so it uses little memory. A list builds and stores all values at once.
+Explain list comprehension with an example. @@ It is a concise way to build lists, such as [x * x for x in range(5) if x % 2 == 0]. It is usually faster and more readable than an equivalent loop.
+What is the Global Interpreter Lock (GIL)? @@ The GIL is a mutex in CPython that lets only one thread execute Python bytecode at a time. It limits CPU-bound threading, so use multiprocessing or async for such work.
+What is the difference between is and ==? @@ == compares values for equality, while is compares object identity, meaning whether both names point to the same object.
+What are Python's built-in data structures? @@ list, tuple, dict, set and frozenset, plus str, bytes and range. Each has different ordering, mutability and uniqueness properties.
+How does exception handling work in Python? @@ Code that may fail goes in try, errors are handled in except, else runs if no error occurred, and finally always runs for cleanup.
+What is a lambda function? @@ A small anonymous function written with the lambda keyword that contains a single expression, often used with map, filter and sorted.
+What is the difference between a module and a package? @@ A module is a single .py file; a package is a directory of modules containing an __init__.py file, used to organize larger code bases.
+Explain Python's object-oriented features. @@ Python supports classes, inheritance, polymorphism, encapsulation by convention and abstraction through abstract base classes. Methods use self and special methods like __init__ and __str__.
+What are dunder (magic) methods? @@ They are special methods with double underscores, like __init__, __str__, __len__ and __add__, that let objects work with built-in operations and syntax.
+How do you handle files safely in Python? @@ Use the with statement, as in with open(path) as f, so the file is closed automatically even if an error occurs.
+What is a virtual environment and why use it? @@ It is an isolated Python environment with its own packages, so different projects can use different dependency versions without conflicts.
+What is the difference between a class method, a static method and an instance method? @@ An instance method receives self, a class method receives cls and works with class state, and a static method receives neither and is just a namespaced function.
+## Java
+What are the main features of Java? @@ Java is object-oriented, platform independent through bytecode and the JVM, strongly typed, multithreaded, secure and has automatic garbage collection.
+Explain the difference between JDK, JRE and JVM. @@ The JVM executes bytecode, the JRE is the JVM plus libraries needed to run programs, and the JDK is the JRE plus development tools like the compiler.
+What are the four pillars of OOP? @@ Encapsulation, inheritance, polymorphism and abstraction. Together they help organize code into reusable, maintainable objects.
+What is the difference between an abstract class and an interface? @@ An abstract class can hold state and constructors and supports single inheritance; an interface defines a contract, allows multiple implementation and since Java 8 can have default methods.
+What is the difference between == and equals()? @@ == compares references for objects (or values for primitives), while equals() compares logical content when overridden, as in String.
+Why is String immutable in Java? @@ Immutability gives thread safety, allows string pooling, makes hashing safe for map keys and improves security.
+What is the difference between String, StringBuilder and StringBuffer? @@ String is immutable, StringBuilder is mutable and not thread-safe but fast, and StringBuffer is mutable and synchronized.
+Explain method overloading and overriding. @@ Overloading is the same method name with different parameters in one class, resolved at compile time. Overriding redefines a superclass method in a subclass, resolved at runtime.
+What is the difference between checked and unchecked exceptions? @@ Checked exceptions must be handled or declared and are checked at compile time (IOException); unchecked exceptions extend RuntimeException and need not be declared.
+How does garbage collection work in Java? @@ The JVM automatically reclaims memory of objects that are no longer reachable. Generational collectors separate young and old objects to make collection efficient.
+What is the difference between ArrayList and LinkedList? @@ ArrayList uses a dynamic array with fast random access; LinkedList uses nodes with fast insertion and removal at known positions but slow indexed access.
+How does HashMap work internally? @@ It stores entries in buckets chosen by the key's hash code, resolves collisions with linked lists or trees and uses equals() to find the exact key.
+What is the difference between HashMap and Hashtable? @@ HashMap is unsynchronized, allows one null key and null values and is faster; Hashtable is synchronized and does not allow nulls.
+What is multithreading and how do you create a thread? @@ Multithreading runs tasks concurrently. Create threads by extending Thread, implementing Runnable, or using an ExecutorService.
+What does the synchronized keyword do? @@ It lets only one thread at a time run a block or method on the same lock, preventing race conditions on shared data.
+What are Java 8 lambda expressions and streams? @@ Lambdas are concise anonymous functions; streams process collections declaratively with operations like map, filter and collect.
+What is the use of the final keyword? @@ final on a variable makes it assignable once, on a method prevents overriding and on a class prevents inheritance.
+What is the difference between throw and throws? @@ throw actually raises an exception object; throws declares in a method signature that it may throw certain exceptions.
+What is a constructor and can it be overloaded? @@ A constructor initializes a new object and has the class name with no return type. Yes, constructors can be overloaded with different parameter lists.
+What is the Collections framework? @@ It is a set of interfaces and classes such as List, Set, Map and Queue, with implementations and utility methods to store and process groups of objects.
+## JavaScript
+What is the difference between var, let and const? @@ var is function-scoped and hoisted with undefined; let and const are block-scoped and have a temporal dead zone. const cannot be reassigned.
+What is a closure? @@ A closure is a function that remembers the variables of its outer scope even after the outer function has finished, useful for private state and callbacks.
+Explain hoisting. @@ Declarations are processed before code runs, so var variables are available as undefined and function declarations are fully available before their definition.
+What is the difference between == and ===? @@ == compares with type coercion while === compares value and type without coercion, so === is safer.
+How does the this keyword work? @@ this depends on how a function is called: the object for method calls, the global object or undefined for plain calls, and it is set explicitly with call, apply or bind. Arrow functions inherit this.
+What is the event loop? @@ The event loop lets single-threaded JavaScript handle async work by moving callbacks from queues onto the call stack when the stack is empty, with microtasks running before macrotasks.
+What are Promises and async/await? @@ A Promise represents a future result with states pending, fulfilled and rejected. async/await is syntax that lets you write promise-based code in a sequential style.
+What is the difference between null and undefined? @@ undefined means a variable has not been assigned a value; null is an explicit value meaning no object or empty.
+Explain event bubbling and capturing. @@ Events travel down the DOM in the capturing phase and then up in the bubbling phase. Listeners run during bubbling by default.
+What is event delegation? @@ Attaching one listener to a parent element to handle events from many children by checking event.target, which saves memory and handles dynamic elements.
+What are arrow functions and how do they differ from regular functions? @@ Arrow functions have shorter syntax, no own this, arguments or prototype and cannot be used as constructors.
+Explain map, filter and reduce. @@ map transforms every element into a new array, filter keeps elements that pass a test and reduce combines all elements into a single value.
+What is the difference between localStorage, sessionStorage and cookies? @@ localStorage persists until cleared, sessionStorage lasts for the tab session, and cookies are small, can expire and are sent with every HTTP request.
+What is destructuring and the spread operator? @@ Destructuring unpacks array or object values into variables; spread expands iterables or objects, useful for copying and merging.
+What is prototypal inheritance? @@ Objects inherit properties from their prototype chain. When a property is not found on an object, JavaScript looks up its prototype and so on.
+What is the difference between synchronous and asynchronous code? @@ Synchronous code runs line by line and blocks; asynchronous code starts a task and continues, handling the result later through callbacks, promises or await.
+What is debouncing and throttling? @@ Debouncing delays a function until events stop for some time; throttling limits a function to run at most once per interval. Both reduce expensive handler calls.
+What are ES6 modules? @@ Modules let you split code into files using export and import, with their own scope, avoiding global pollution.
+How do you handle errors in async code? @@ Use try/catch with await, or .catch() on promises, and handle rejected promises so they do not go unhandled.
+What is the DOM? @@ The Document Object Model is a tree representation of an HTML page that JavaScript can read and change to update content, structure and style.
+## C
+What is a pointer and why is it useful? @@ A pointer stores a memory address. It enables dynamic memory, efficient array and struct handling, and passing variables by reference.
+What is the difference between an array and a pointer? @@ An array is a fixed block of elements whose name decays to a pointer in most expressions; a pointer is a variable that can point anywhere and be reassigned.
+Explain malloc, calloc, realloc and free. @@ malloc allocates uninitialized memory, calloc allocates zeroed memory, realloc resizes a block and free releases it. Forgetting free causes leaks.
+What is a memory leak and how do you avoid it? @@ A leak occurs when allocated memory is never freed. Avoid it by pairing each allocation with a free and checking with tools like Valgrind.
+What is a dangling pointer? @@ A pointer that still refers to memory that has been freed or gone out of scope. Setting pointers to NULL after free helps avoid it.
+What is the difference between a struct and a union? @@ Struct members each have their own memory; union members share the same memory, so a union is as large as its biggest member.
+What is the use of the static keyword in C? @@ Inside a function it preserves a variable's value across calls; at file scope it limits visibility to that file.
+Explain call by value and call by reference in C. @@ C passes arguments by value, copying them. To simulate call by reference you pass a pointer to the variable.
+What are the storage classes in C? @@ auto, register, static and extern, which control a variable's scope, lifetime and linkage.
+What is the difference between ++i and i++? @@ ++i increments first and then yields the new value; i++ yields the old value and then increments.
+What is a segmentation fault? @@ A crash caused by accessing memory the program is not allowed to use, such as dereferencing a NULL or invalid pointer.
+What is a function pointer? @@ A pointer that holds the address of a function, allowing callbacks and tables of functions.
+What is the difference between #include <file> and #include "file"? @@ Angle brackets search system include paths, while quotes search the current directory first and then system paths.
+What is recursion and what are its risks? @@ Recursion is a function calling itself with a base case. Missing base cases or very deep recursion can cause stack overflow.
+How do strings work in C? @@ Strings are character arrays ending with the null character '\0'. The string.h functions like strlen and strcpy operate on them.
+## C++
+What is the difference between C and C++? @@ C++ adds object-oriented features, templates, references, exceptions, namespaces and the STL on top of C's procedural base.
+What are constructors and destructors? @@ A constructor initializes an object when it is created; a destructor cleans up when it is destroyed. They have the class name, and the destructor starts with ~.
+What is the difference between a pointer and a reference? @@ A reference is an alias that must be initialized and cannot be null or reseated; a pointer can be null and can be reassigned.
+Explain function overloading and overriding. @@ Overloading uses the same name with different parameters, resolved at compile time. Overriding redefines a virtual base function in a derived class, resolved at runtime.
+What is a virtual function? @@ A virtual function enables runtime polymorphism: calling it through a base pointer runs the derived class version.
+What is a pure virtual function and an abstract class? @@ A pure virtual function is declared with = 0 and has no required implementation; a class with one is abstract and cannot be instantiated.
+Why do we need a virtual destructor? @@ Deleting a derived object through a base pointer needs a virtual destructor, otherwise the derived destructor will not run and resources leak.
+What is the Rule of Three/Five? @@ If a class manages resources and defines a destructor, copy constructor or copy assignment, it likely needs all three; C++11 adds move constructor and move assignment for five.
+What are smart pointers? @@ unique_ptr, shared_ptr and weak_ptr manage heap memory automatically using RAII, preventing leaks and double frees.
+What is RAII? @@ Resource Acquisition Is Initialization ties resource lifetime to object lifetime, so constructors acquire and destructors release resources.
+What is the STL? @@ The Standard Template Library provides containers like vector and map, iterators and algorithms like sort, all built on templates.
+What is the difference between vector and list? @@ vector is a contiguous dynamic array with fast random access; list is a doubly linked list with fast insertion and removal but no random access.
+What is a template? @@ Templates let you write generic functions and classes that work with any type, with the compiler generating code for each type used.
+What is the difference between struct and class in C++? @@ The only difference is default access: struct members are public by default and class members are private.
+What is move semantics? @@ Move semantics transfer resources from a temporary object instead of copying, using rvalue references and std::move, which improves performance.
+## HTML & CSS
+What are semantic HTML elements and why are they important? @@ Elements like header, nav, main, article and footer describe their meaning, improving accessibility, SEO and maintainability.
+What is the difference between block and inline elements? @@ Block elements start on a new line and fill the width (div, p); inline elements flow within text and only take needed width (span, a).
+Explain the CSS box model. @@ Every element is a box made of content, padding, border and margin. box-sizing: border-box makes width include padding and border.
+How do you center a div horizontally and vertically? @@ Use a flex container with justify-content: center and align-items: center, or grid with place-items: center.
+What is the difference between Flexbox and Grid? @@ Flexbox lays out items in one dimension (row or column); Grid handles two-dimensional layouts with rows and columns together.
+How does CSS specificity work? @@ Specificity ranks selectors: inline styles beat ids, ids beat classes and attributes, which beat elements. Equal specificity falls back to source order.
+What is the difference between relative, absolute, fixed and sticky positioning? @@ relative offsets from normal position, absolute positions against the nearest positioned ancestor, fixed against the viewport and sticky switches between relative and fixed on scroll.
+What is responsive design and how do you achieve it? @@ Layouts adapt to screen sizes using fluid units, flexible images, flexbox or grid and media queries, usually mobile-first.
+What are media queries? @@ Conditional CSS blocks like @media (max-width: 600px) that apply styles only when conditions such as screen width match.
+What is the difference between em and rem? @@ em is relative to the element's own font size, while rem is relative to the root element's font size, which makes rem more predictable.
+What are pseudo-classes and pseudo-elements? @@ Pseudo-classes like :hover target element states; pseudo-elements like ::before style parts of an element or insert generated content.
+What are CSS variables? @@ Custom properties declared with --name and used with var(--name), allowing reusable values and easy theming.
+How do you make a website accessible? @@ Use semantic HTML, alt text, labels, sufficient contrast, keyboard navigation and ARIA attributes only where needed.
+What is the difference between display: none and visibility: hidden? @@ display: none removes the element from layout; visibility: hidden hides it but keeps its space.
+What is the purpose of the viewport meta tag? @@ It tells mobile browsers to match the device width, which is required for responsive layouts.
+## Django
+What is the MVT architecture in Django? @@ Model handles data, View contains the logic and returns responses, and Template renders HTML. The URL dispatcher routes requests to views.
+Explain the Django request-response cycle. @@ A request passes through middleware to the URL resolver, which calls a view; the view uses models and templates to build a response that returns through middleware to the client.
+What are models and migrations? @@ Models define database tables as Python classes. Migrations are files that record model changes and are applied with migrate to update the schema.
+What is the Django ORM? @@ The ORM lets you query the database using Python objects and QuerySets instead of raw SQL, and works across several database backends.
+What is the difference between filter(), get() and exclude()? @@ filter returns matching rows as a QuerySet, get returns exactly one object or raises an error, and exclude returns rows that do not match.
+What are QuerySets and are they lazy? @@ QuerySets represent database queries and are lazy, meaning the query only runs when results are evaluated, such as in iteration.
+What is the difference between select_related and prefetch_related? @@ select_related uses SQL joins for foreign key and one-to-one fields; prefetch_related runs separate queries for many-to-many and reverse relations and joins in Python.
+What are class-based views and when would you use them? @@ Class-based views use classes with reusable generic views like ListView and CreateView, reducing repeated code for common patterns.
+What is middleware in Django? @@ Middleware are hooks that process requests and responses globally, used for sessions, authentication, security headers and logging.
+How does Django handle authentication? @@ The auth system provides users, password hashing, sessions, login and logout views and decorators like login_required, plus permissions and groups.
+What are Django forms and ModelForms? @@ Forms handle rendering, validation and cleaning of input; ModelForms generate fields from a model and can save directly.
+How does Django protect against CSRF and SQL injection? @@ CSRF protection uses a token checked on POST requests, and the ORM parameterizes queries to prevent SQL injection.
+What are signals in Django? @@ Signals let decoupled code react to events like post_save, so one part of the app can notify another without direct calls.
+What is the purpose of settings.py? @@ It holds project configuration such as installed apps, middleware, databases, templates, static files and security options.
+How do you serve static and media files? @@ Static files are collected with collectstatic and served by the web server or WhiteNoise in production; user uploads use MEDIA_ROOT and MEDIA_URL.
+What is Django REST framework? @@ A toolkit for building web APIs with serializers, viewsets, routers, authentication and permissions.
+How do you deploy a Django application? @@ Set DEBUG to False, configure ALLOWED_HOSTS and secrets, use a production database, run migrations and collectstatic, and serve with Gunicorn behind Nginx.
+## SQL
+What is the difference between SQL and MySQL? @@ SQL is the query language; MySQL is a relational database management system that implements it.
+What is the difference between DELETE, TRUNCATE and DROP? @@ DELETE removes selected rows and can be rolled back, TRUNCATE quickly removes all rows, and DROP removes the entire table structure.
+Explain the different types of joins. @@ INNER returns matching rows, LEFT returns all left rows plus matches, RIGHT the reverse, FULL returns all rows from both and CROSS returns every combination.
+What is the difference between WHERE and HAVING? @@ WHERE filters rows before grouping, while HAVING filters groups after aggregation and can use aggregate functions.
+What are primary keys and foreign keys? @@ A primary key uniquely identifies each row and cannot be NULL; a foreign key references a primary key in another table to enforce relationships.
+What is normalization? Explain 1NF, 2NF and 3NF. @@ Normalization reduces redundancy. 1NF needs atomic values, 2NF removes partial dependencies and 3NF removes transitive dependencies.
+What is an index and when would you not use one? @@ An index speeds up lookups. Avoid indexing small tables or columns that are frequently updated, since indexes slow writes and use storage.
+What are ACID properties? @@ Atomicity, Consistency, Isolation and Durability guarantee reliable transactions even with failures or concurrency.
+What is the difference between UNION and UNION ALL? @@ UNION combines results and removes duplicates; UNION ALL keeps duplicates and is faster.
+What is a subquery and a correlated subquery? @@ A subquery is a query inside another; a correlated subquery references the outer query and runs once per outer row.
+What is the difference between a view and a table? @@ A table stores data physically; a view is a saved query that presents data virtually and can simplify access and security.
+How do you find the second highest salary? @@ Use a subquery such as SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp), or use LIMIT 1 OFFSET 1 with descending order.
+How do you find duplicate records? @@ Group by the column and use HAVING COUNT(*) > 1, for example SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1.
+What are window functions? @@ Functions like ROW_NUMBER, RANK and SUM OVER compute values across related rows without collapsing them into groups.
+What is the difference between RANK and DENSE_RANK? @@ RANK leaves gaps after ties, while DENSE_RANK assigns consecutive ranks without gaps.
+What are stored procedures and triggers? @@ Stored procedures are saved routines run on demand; triggers run automatically on INSERT, UPDATE or DELETE events.
+What is a CTE? @@ A Common Table Expression, defined with WITH, is a named temporary result set that makes complex queries easier to read and allows recursion.
+What is the order of execution of a SQL query? @@ FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, then LIMIT.
+## MySQL
+What are the common storage engines in MySQL? @@ InnoDB is the default, transactional and supports foreign keys; MyISAM is older, non-transactional and faster for simple reads. Others include MEMORY and ARCHIVE.
+What is the difference between InnoDB and MyISAM? @@ InnoDB supports ACID transactions, row-level locking and foreign keys; MyISAM uses table-level locking and has no transactions.
+What does AUTO_INCREMENT do? @@ It automatically generates a unique, increasing integer for a column, usually used for primary keys.
+How do you optimize a slow MySQL query? @@ Use EXPLAIN to see the plan, add appropriate indexes, avoid SELECT *, filter early and avoid functions on indexed columns in WHERE.
+What does the EXPLAIN statement show? @@ It shows how MySQL executes a query: tables used, join order, indexes chosen and estimated rows scanned.
+What is the difference between CHAR and VARCHAR? @@ CHAR is fixed length and padded; VARCHAR is variable length and stores only the needed characters plus a length prefix.
+How do you back up and restore a MySQL database? @@ Use mysqldump to export a database to a SQL file and the mysql client to import it back.
+What is the difference between a primary key and a unique key in MySQL? @@ A table has one primary key that cannot be NULL; it can have several unique keys that allow NULL values.
+How do you grant privileges to a MySQL user? @@ Use CREATE USER and then GRANT, for example GRANT SELECT, INSERT ON db.* TO 'user'@'localhost';, followed by FLUSH PRIVILEGES if needed.
+What is replication in MySQL? @@ Replication copies data from a primary server to one or more replicas, used for read scaling, backups and failover.
+What are transactions and isolation levels in MySQL? @@ Transactions group statements into a unit. Isolation levels such as READ COMMITTED and REPEATABLE READ control how concurrent transactions see each other's changes.
+What are the differences between INT, BIGINT and DECIMAL? @@ INT and BIGINT store whole numbers of different ranges; DECIMAL stores exact fixed-point numbers, ideal for money.
+## MongoDB
+What is MongoDB and how is it different from SQL databases? @@ MongoDB is a document-oriented NoSQL database storing JSON-like BSON documents with flexible schemas, while SQL databases use fixed tables and joins.
+What are collections and documents? @@ A document is a record of key-value pairs and a collection is a group of documents, similar to a table.
+What is BSON? @@ Binary JSON, the format MongoDB uses to store documents, supporting extra types like dates and ObjectIds.
+What is an ObjectId? @@ A 12-byte unique identifier generated for the default _id field, containing a timestamp, machine and counter information.
+How do you perform CRUD operations in MongoDB? @@ Use insertOne/insertMany, find, updateOne/updateMany and deleteOne/deleteMany.
+What is indexing in MongoDB? @@ Indexes speed up queries by avoiding full collection scans; MongoDB supports single field, compound, text and geospatial indexes.
+What is the aggregation pipeline? @@ A sequence of stages like $match, $group, $sort and $project that transforms documents into aggregated results.
+When would you embed documents versus reference them? @@ Embed for data read together and one-to-few relationships; reference for large or frequently changing data and many-to-many relationships.
+What is sharding? @@ Sharding distributes data across multiple servers using a shard key, allowing horizontal scaling for large datasets.
+What is a replica set? @@ A group of MongoDB servers holding the same data, with one primary and secondaries, providing redundancy and automatic failover.
+Does MongoDB support transactions? @@ Yes, multi-document ACID transactions are supported on replica sets and sharded clusters since version 4.0 and 4.2.
+What are the advantages and disadvantages of MongoDB? @@ It offers flexible schemas, easy scaling and fast development, but has weaker join support and needs careful data modeling and consistency handling.
+## PostgreSQL
+What is PostgreSQL and what makes it popular? @@ It is an open-source object-relational database known for standards compliance, reliability, extensibility, JSON support and advanced features.
+How does PostgreSQL differ from MySQL? @@ PostgreSQL has richer features such as advanced data types, window functions, extensions and stricter standards compliance, while MySQL is often seen as simpler and fast for basic workloads.
+What is MVCC? @@ Multi-Version Concurrency Control lets readers and writers work without blocking each other by keeping multiple row versions.
+What is VACUUM in PostgreSQL? @@ VACUUM reclaims space from dead rows left by updates and deletes, and autovacuum does it automatically.
+What are JSON and JSONB types? @@ JSON stores exact text; JSONB stores a binary form that supports indexing and faster queries, so it is usually preferred.
+What types of indexes does PostgreSQL support? @@ B-tree (default), Hash, GIN, GiST, BRIN and SP-GiST, chosen based on the query patterns and data types.
+What is a schema in PostgreSQL? @@ A namespace inside a database that groups tables, views and functions, allowing organization and access control.
+How do you perform a backup in PostgreSQL? @@ Use pg_dump for logical backups, pg_dumpall for all databases and base backups with WAL archiving for point-in-time recovery.
+What are extensions in PostgreSQL? @@ Add-ons such as PostGIS, pg_trgm and uuid-ossp that add new data types, functions and index methods.
+What is the purpose of EXPLAIN ANALYZE? @@ It executes the query and shows the actual plan with real timings and row counts, helping find bottlenecks.
+## Git & GitHub
+What is Git and why is version control important? @@ Git is a distributed version control system that tracks changes, enables collaboration, history, branching and easy rollback.
+What is the difference between Git and GitHub? @@ Git is the local version control tool; GitHub is a hosting platform for Git repositories with collaboration features like pull requests and issues.
+What is the difference between git fetch and git pull? @@ fetch downloads remote changes without merging, while pull fetches and then merges them into your current branch.
+What is the difference between merge and rebase? @@ Merge keeps history and creates a merge commit; rebase rewrites commits on top of another branch for a linear history. Avoid rebasing shared branches.
+How do you resolve a merge conflict? @@ Open the conflicted files, choose the correct changes between the markers, then git add the files and commit to complete the merge.
+What does git stash do? @@ It temporarily saves uncommitted changes so you can switch branches and later restore them with git stash pop.
+What is the difference between git reset and git revert? @@ reset moves the branch pointer and can rewrite history; revert creates a new commit that undoes a previous commit and is safe for shared branches.
+What is a pull request? @@ A request to merge a branch into another on GitHub, enabling code review, discussion and checks before merging.
+What is a branch and why use branching? @@ A branch is an independent line of development, letting you work on features or fixes without affecting the main code.
+What does .gitignore do? @@ It lists files and folders Git should not track, such as build output, secrets and dependencies.
+What is the difference between git clone and git fork? @@ clone copies a repository to your machine; fork creates your own copy of a repository under your GitHub account.
+How do you undo the last commit but keep the changes? @@ Use git reset --soft HEAD~1 to undo the commit and keep changes staged, or --mixed to keep them unstaged.
+## Docker
+What is Docker and why is it used? @@ Docker packages applications with their dependencies into containers so they run consistently across environments.
+What is the difference between a container and a virtual machine? @@ Containers share the host kernel and are lightweight and fast; VMs include a full guest OS and are heavier.
+What is the difference between an image and a container? @@ An image is a read-only template; a container is a running instance of an image.
+What is a Dockerfile? @@ A text file with instructions such as FROM, COPY, RUN and CMD that Docker uses to build an image.
+What is the difference between CMD and ENTRYPOINT? @@ ENTRYPOINT defines the main executable, while CMD provides default arguments that can be overridden at run time.
+What is Docker Compose? @@ A tool that defines and runs multi-container applications using a YAML file.
+How do you persist data in Docker? @@ Use volumes or bind mounts so data survives after a container is removed.
+What are Docker networks? @@ They let containers communicate; common drivers are bridge, host and overlay.
+How do you reduce a Docker image size? @@ Use small base images like alpine, multi-stage builds, combine RUN commands and remove unnecessary files.
+What is Docker Hub? @@ A public registry where Docker images are stored, shared and pulled.
+What are common Docker commands? @@ docker build, run, ps, logs, exec, stop, rm, images and pull.
+What is the difference between COPY and ADD in a Dockerfile? @@ COPY just copies files; ADD can also extract archives and fetch URLs, so COPY is preferred for clarity.
+## Linux
+What is the Linux kernel and how is it different from a distribution? @@ The kernel manages hardware and processes; a distribution bundles the kernel with tools, package managers and a desktop or server setup.
+What do the commands ls, cd, pwd, mkdir and rm do? @@ They list files, change directory, show the current directory, create directories and remove files.
+Explain Linux file permissions. @@ Each file has read, write and execute permissions for owner, group and others, shown like rwxr-xr--, and changed with chmod.
+What does chmod 755 mean? @@ The owner gets read, write and execute, while group and others get read and execute.
+What is the difference between grep, find and awk? @@ grep searches text with patterns, find locates files by attributes and awk processes text by fields.
+What is a pipe and redirection? @@ A pipe (|) sends one command's output to another; redirection (>, >>, <) sends output to or input from files.
+How do you check running processes and kill one? @@ Use ps aux or top to list processes and kill PID, or kill -9 PID to force termination.
+What is the difference between a hard link and a soft link? @@ A hard link points to the same inode as the file; a soft (symbolic) link points to the file path and breaks if the target is removed.
+How do you check disk and memory usage? @@ Use df -h for disk space, du -sh for folder size and free -h for memory.
+What is sudo? @@ It runs a command with superuser privileges when the user is allowed in the sudoers configuration.
+What is a cron job? @@ A scheduled task defined in crontab with a time pattern, used to run scripts automatically.
+How do you install software on Ubuntu or Debian? @@ Use apt, for example sudo apt update and sudo apt install package.
+## HR & Behavioral
+Tell me about yourself. @@ Give a short story: your education, key skills or projects, and why you are interested in this role. Keep it to about a minute and end with what you want to learn or contribute.
+Why should we hire you? @@ Match your skills and projects to the job requirements, show eagerness to learn and explain the value you will add to the team.
+What are your strengths? @@ Choose two or three real strengths relevant to the role, such as problem solving or quick learning, and back each with a short example.
+What is your weakness? @@ Name a genuine, non-critical weakness, such as public speaking, and explain the steps you are taking to improve it.
+Where do you see yourself in five years? @@ Show ambition tied to growth: becoming a strong engineer, taking on more responsibility and contributing to the company.
+Why do you want to work for our company? @@ Research the company and mention its products, culture or technology that attract you, linking them to your goals.
+Describe a challenging project and how you handled it. @@ Use the STAR method: Situation, Task, Action and Result. Highlight your own contribution and what you learned.
+How do you handle pressure and tight deadlines? @@ Prioritize tasks, break work into steps, communicate early about risks and stay focused, giving an example of when you delivered on time.
+Tell me about a time you failed. @@ Describe a real mistake briefly, take responsibility, explain what you learned and how you changed your approach afterwards.
+How do you work in a team? @@ Explain that you communicate openly, share responsibility, respect different opinions and help teammates, using an example from a college project.
+How do you handle conflict with a teammate? @@ Listen to understand their view, discuss calmly, focus on the problem rather than the person and agree on a solution.
+What motivates you? @@ Mention learning new skills, solving problems and seeing your work help users, with a short example.
+Are you willing to relocate or work in shifts? @@ Be honest about your flexibility. If willing, say so positively; if there are limits, explain them politely.
+What are your salary expectations? @@ Say you are flexible and expect a fair package based on the role and industry standards, and that learning and growth matter to you.
+Do you have any questions for us? @@ Always ask something, such as about the team, onboarding, tech stack or growth opportunities, rather than saying no.
+How do you prioritize multiple tasks? @@ Rank them by urgency and impact, plan time for each, track progress and tell stakeholders if trade-offs are needed.
+Describe a time you learned something quickly. @@ Pick a real example, like learning a new framework for a project, and explain your method and the result.
+How do you handle criticism? @@ View feedback as a chance to improve, listen without defending, ask clarifying questions and apply the suggestions.
+What do you do if you do not know the answer to a question? @@ Be honest, explain how you would find the answer and show your thought process rather than guessing.
+Tell me about a time you showed leadership. @@ Describe a situation where you took initiative, guided others or organized work, and the outcome it produced.
+What is your greatest achievement? @@ Choose an achievement with measurable results, such as a project or award, and explain the effort and skills involved.
+Why did you choose this career or field? @@ Share your genuine interest in building software and solving problems, and an experience that sparked it.
+How do you stay updated with technology? @@ Mention documentation, blogs, online courses, open-source projects and practicing by building small projects.
+What would you do in your first 30 days here? @@ Learn the team, codebase and tools, ask questions, finish onboarding tasks and deliver a small contribution.
+How do you handle working with someone you do not like? @@ Stay professional, focus on shared goals, communicate clearly and keep the work relationship respectful.
+## Data Structures & Algorithms
+What is the difference between an array and a linked list? @@ Arrays offer O(1) indexed access but costly insertion; linked lists offer cheap insertion and deletion but O(n) access.
+What is the difference between a stack and a queue? @@ A stack is LIFO and a queue is FIFO. Stacks suit undo and recursion, queues suit scheduling and BFS.
+Explain Big O notation. @@ Big O describes how time or space grows with input size in the worst case, such as O(1), O(log n), O(n) and O(n^2).
+How does binary search work and what is its complexity? @@ It repeatedly halves a sorted array by comparing the middle element, giving O(log n) time.
+Compare bubble sort, merge sort and quick sort. @@ Bubble sort is O(n^2) and simple; merge sort is O(n log n) and stable but uses extra space; quick sort averages O(n log n) in place but is O(n^2) in the worst case.
+What is a hash table and how are collisions handled? @@ A hash table maps keys to buckets using a hash function with average O(1) lookup; collisions are handled by chaining or open addressing.
+What is a binary search tree? @@ A tree where left children are smaller and right children are larger than the node, giving O(log n) operations when balanced.
+Explain tree traversals. @@ Inorder visits left, root, right (sorted order in a BST); preorder visits root first; postorder visits root last; level-order uses a queue.
+What is the difference between BFS and DFS? @@ BFS explores level by level using a queue and finds shortest paths in unweighted graphs; DFS goes deep first using a stack or recursion.
+What is dynamic programming? @@ It solves problems by breaking them into overlapping subproblems and storing results (memoization or tabulation), as in Fibonacci or knapsack.
+What is recursion and how does it differ from iteration? @@ Recursion solves a problem by calling itself on smaller inputs with a base case; iteration repeats with loops and uses less stack memory.
+What is a heap and where is it used? @@ A heap is a complete binary tree where each parent is greater (max-heap) or smaller (min-heap) than its children, used for priority queues and heap sort.
+How do you detect a cycle in a linked list? @@ Use Floyd's slow and fast pointers: if the fast pointer meets the slow one, there is a cycle. It takes O(n) time and O(1) space.
+How do you reverse a linked list? @@ Iterate through the list keeping previous, current and next pointers, flipping each node's next pointer to previous.
+What is a graph and how is it represented? @@ A graph is vertices connected by edges, stored as an adjacency list (space efficient) or an adjacency matrix (fast edge lookup).
+What is the two-pointer technique? @@ Using two indices moving through data, often from both ends or at different speeds, to solve problems like pair sum in a sorted array in O(n).
+What is the difference between greedy and dynamic programming? @@ Greedy makes the locally best choice at each step without revisiting; DP considers all subproblem results to guarantee an optimal solution.
+What is a trie? @@ A tree storing strings by characters along paths, enabling fast prefix search and autocomplete.
+How do you check whether a string is a palindrome? @@ Compare characters from both ends moving inward, or compare the string with its reverse, in O(n) time.
+How would you find the missing number in an array of 1 to n? @@ Compute n(n+1)/2 and subtract the array sum, or use XOR of all numbers and indices, in O(n) time.
+## Web Development
+What happens when you type a URL into a browser? @@ The browser resolves the domain via DNS, opens a TCP and TLS connection, sends an HTTP request, receives HTML and then loads resources and renders the page.
+What is the difference between frontend and backend? @@ Frontend is what users see and interact with in the browser; backend handles servers, databases, logic and APIs.
+What are HTTP methods and status codes? @@ GET, POST, PUT, PATCH and DELETE perform operations; status codes like 200, 201, 301, 400, 401, 404 and 500 indicate results.
+What is REST? @@ REST is an architectural style where resources are accessed through URLs using standard HTTP methods, with stateless requests.
+What is the difference between GET and POST? @@ GET retrieves data and puts parameters in the URL; POST sends data in the body to create or process something.
+What is CORS? @@ Cross-Origin Resource Sharing is a browser mechanism that lets servers declare which other origins may access their resources.
+What is the difference between cookies and sessions? @@ Cookies store small data in the browser; sessions store data on the server and use a cookie holding a session ID.
+How does authentication differ from authorization? @@ Authentication verifies who you are; authorization decides what you are allowed to do.
+What is JWT? @@ A JSON Web Token is a signed token containing claims, used to authenticate API requests without server-side sessions.
+What is responsive web design? @@ Designing pages to adapt to any screen size using flexible layouts, images and media queries.
+What are common web security threats? @@ XSS, CSRF, SQL injection and insecure authentication. Prevent them with input validation, escaping output, CSRF tokens and parameterized queries.
+What is the difference between SSR and CSR? @@ Server-side rendering builds HTML on the server for faster first load and SEO; client-side rendering builds it in the browser using JavaScript.
+## Data Science
+What is data science? @@ It combines statistics, programming and domain knowledge to extract insights and predictions from data.
+What is the difference between supervised and unsupervised learning? @@ Supervised learning trains on labeled data to predict outcomes; unsupervised learning finds patterns in unlabeled data, such as clusters.
+What is overfitting and how do you prevent it? @@ Overfitting is when a model memorizes training data and performs poorly on new data. Prevent it with more data, regularization, cross-validation and simpler models.
+What is the bias-variance trade-off? @@ High bias means underfitting from overly simple models; high variance means overfitting. Good models balance both.
+How do you handle missing values? @@ Remove rows or columns, or impute with the mean, median, mode or model-based estimates, depending on how much is missing and why.
+What is the difference between classification and regression? @@ Classification predicts categories like spam or not spam; regression predicts continuous values like price.
+What are precision, recall and F1-score? @@ Precision is the share of predicted positives that are correct, recall is the share of actual positives found, and F1 is their harmonic mean.
+What is cross-validation? @@ A technique that splits data into folds, trains on some and validates on the rest repeatedly, to estimate model performance reliably.
+What are NumPy and Pandas used for? @@ NumPy provides fast numerical arrays; Pandas provides DataFrames for cleaning, transforming and analyzing tabular data.
+What is feature engineering? @@ Creating or transforming input variables, such as encoding categories or scaling numbers, to improve model performance.
+What is a confusion matrix? @@ A table of true positives, true negatives, false positives and false negatives used to evaluate a classifier.
+What is the difference between correlation and causation? @@ Correlation means two variables move together; causation means one actually causes the change in the other.
+## Software Testing
+What is the difference between verification and validation? @@ Verification checks that we build the product right according to specifications; validation checks that we build the right product for user needs.
+What are the levels of software testing? @@ Unit testing, integration testing, system testing and acceptance testing.
+What is the difference between black box and white box testing? @@ Black box tests functionality without knowing the code; white box tests internal logic and code paths.
+What is regression testing? @@ Re-running tests after changes to confirm that existing features still work.
+What is the difference between smoke testing and sanity testing? @@ Smoke testing checks basic build stability; sanity testing quickly verifies that a specific fix or feature works.
+What is a test case and what does it include? @@ A documented scenario with ID, preconditions, steps, input data, expected result and actual result.
+What is the bug life cycle? @@ New, assigned, open, fixed, retested, verified and closed, or reopened if the bug persists.
+What is the difference between severity and priority? @@ Severity is the technical impact of a defect; priority is how urgently it should be fixed.
+What is automation testing and when should it be used? @@ Using tools like Selenium to run tests automatically; best for repetitive, stable and regression tests.
+What is unit testing? @@ Testing the smallest pieces of code, such as functions, in isolation, usually with frameworks like unittest, pytest or JUnit.
+What is the difference between functional and non-functional testing? @@ Functional testing verifies what the system does; non-functional testing checks qualities like performance, security and usability.
+What is boundary value analysis? @@ A technique that tests values at the edges of input ranges, since defects often occur there.
+## DevOps & Cloud
+What is DevOps? @@ A culture and set of practices that unite development and operations to deliver software faster and more reliably through automation and collaboration.
+What is CI/CD? @@ Continuous Integration automatically builds and tests code on each commit; Continuous Delivery or Deployment automatically releases it.
+What is Infrastructure as Code? @@ Managing servers and cloud resources using code and version control, with tools like Terraform and Ansible.
+What is the difference between IaaS, PaaS and SaaS? @@ IaaS provides virtual infrastructure, PaaS provides a platform to deploy apps, and SaaS delivers ready-to-use software.
+What is Kubernetes? @@ An open-source system that automates deployment, scaling and management of containerized applications.
+What is the difference between horizontal and vertical scaling? @@ Vertical scaling adds more power to one machine; horizontal scaling adds more machines.
+What is a load balancer? @@ A component that distributes incoming traffic across multiple servers to improve availability and performance.
+What is monitoring and why is it important? @@ Collecting metrics, logs and alerts to detect problems early, using tools like Prometheus and Grafana.
+What are AWS EC2 and S3? @@ EC2 provides virtual servers, and S3 provides scalable object storage.
+What is a blue-green deployment? @@ Running two identical environments and switching traffic from the old (blue) to the new (green) one to release with minimal downtime and easy rollback.
+What is a reverse proxy? @@ A server such as Nginx that sits in front of applications, forwarding client requests and handling SSL, caching and load balancing.
+What is the purpose of environment variables and secrets management? @@ They keep configuration and credentials out of code, using tools like .env files, vaults or cloud secret managers.

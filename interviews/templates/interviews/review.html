@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Interview review{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ iv.category.icon }} {{ iv.category.name }} review</h1>
+  <p class="muted">{% if iv.status == 'R' %}Compare your answers with the model answers, then rate yourself honestly (1 = needs work, 5 = nailed it).{% else %}Completed on {{ iv.finished_at|date:"d M Y" }}.{% endif %}</p></div>
+  {% if iv.status == 'D' and iv.average_rating %}<div class="card center" style="margin:0;padding:.8rem 1.4rem"><div class="num gradient-text" style="font-size:2rem;font-weight:800">{{ iv.average_rating }}/5</div><div class="small muted">Self-rating</div></div>{% endif %}</div>
+<form method="post" data-loading>{% csrf_token %}
+{% for r in responses %}
+<div class="card reveal"><p class="muted small">Question {{ forloop.counter }}</p><h3>{{ r.question.text }}</h3>
+  <h4>Your answer</h4><div class="yours">{% if r.answer %}{{ r.answer }}{% else %}<span class="muted">(no answer)</span>{% endif %}</div>
+  <h4 style="margin-top:1rem">✅ Model answer</h4><div class="model">{{ r.question.model_answer }}</div>
+  {% if iv.status == 'R' %}<h4 style="margin-top:1rem">Rate your answer</h4>
+    <div class="stars">{% for n in "54321" %}<input type="radio" id="s{{ r.pk }}-{{ n }}" name="r{{ r.pk }}" value="{{ n }}"><label for="s{{ r.pk }}-{{ n }}" title="{{ n }} star{{ n|pluralize }}">★</label>{% endfor %}</div>
+  {% elif r.self_rating %}<p style="margin-top:1rem">Your rating: <b>{{ r.self_rating }}/5</b> {% for n in "12345" %}{% if forloop.counter <= r.self_rating %}⭐{% endif %}{% endfor %}</p>{% endif %}
+</div>{% endfor %}
+{% if iv.status == 'R' %}<button class="btn" type="submit">Save ratings ✓</button>{% endif %}
+</form>
+<p style="margin-top:1rem"><a href="{% url 'interviews:home' %}">← Back to interviews</a></p>
+{% endblock %}

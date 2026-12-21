@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block body %}
+<div class="auth">
+  {% include "includes/auth_art.html" %}
+  <section class="auth-form-wrap"><div class="auth-card">
+    <div class="auth-tabs"><a class="on" href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Sign up</a></div>
+    <h2>Welcome back 👋</h2>
+    <p class="muted">Log in to continue your preparation.</p>
+    {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors.0 }}</div>{% endif %}
+    <form method="post" data-loading novalidate>{% csrf_token %}
+      {% include "includes/field.html" with field=form.username %}
+      {% include "includes/field.html" with field=form.password %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn block" type="submit">Log in →</button>
+    </form>
+    <p class="center muted small" style="margin-top:1.2rem">New to InterviewMate? <a href="{% url 'register' %}"><b>Create a free account</b></a></p>
+  </div></section>
+</div>
+{% endblock %}

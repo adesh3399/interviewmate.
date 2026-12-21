@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Result{% endblock %}
+{% block content %}
+<div class="card center reveal" style="padding:2rem">
+  <h2>{{ attempt.category.icon }} {{ attempt.category.name }} result</h2>
+  <div class="ring"><svg width="170" height="170" viewBox="0 0 170 170"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+    <circle class="bg" cx="85" cy="85" r="72"/><circle class="fg" id="fg" cx="85" cy="85" r="72" stroke-dasharray="452.4" stroke-dashoffset="452.4"/></svg>
+    <div class="val"><span data-count="{{ attempt.percent }}" data-suffix="%">0%</span></div></div>
+  <h3 style="margin-top:1rem">{{ attempt.score }} / {{ attempt.total }} correct</h3>
+  <p class="muted" id="msg"></p>
+  <div class="row" style="justify-content:center"><a class="btn" href="{% url 'quiz:topics' %}">Take another test</a><a class="btn ghost" href="{% url 'dashboard:home' %}">Dashboard</a></div>
+</div>
+<div class="row between"><h2 class="section-title" style="margin:0">Review your answers</h2>
+  <div class="chips" id="flt" style="margin:0"><button class="chip active" data-f="all">All</button><button class="chip" data-f="ok">✓ Correct</button><button class="chip" data-f="no">✗ Wrong / skipped</button></div></div>
+{% for a in answers %}
+<div class="card" data-r="{% if a.is_correct %}ok{% else %}no{% endif %}"><div class="row between"><b>Q{{ forloop.counter }}</b>{% if a.is_correct %}<span class="badge ok">Correct</span>{% elif a.selected_option %}<span class="badge H">Wrong</span>{% else %}<span class="badge M">Skipped</span>{% endif %}</div>
+  <p class="q-text">{{ a.question.text }}</p>
+  {% for o in a.question.options.all %}<div class="opt {% if o.is_correct %}correct{% elif o == a.selected_option %}wrong{% endif %}" style="cursor:default">{{ o.text }}{% if o == a.selected_option %} <span class="badge">your answer</span>{% endif %}{% if o.is_correct %} <span class="badge ok">correct</span>{% endif %}</div>{% endfor %}
+  {% if a.question.explanation %}<p class="muted small"><b>Why:</b> {{ a.question.explanation }}</p>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}
+{% block scripts %}<script>
+const p={{ attempt.percent }};setTimeout(()=>document.getElementById('fg').style.strokeDashoffset=452.4*(1-p/100),150);
+document.getElementById('msg').textContent=p>=90?'Outstanding! You are interview ready. 🏆':p>=70?'Great job! A little more practice and you will ace it. 💪':p>=40?'Good start. Review the explanations below and retry. 📘':'Do not worry, every expert started here. Read the explanations and try again. 🌱';
+document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#flt .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('[data-r]').forEach(c=>c.style.display=(b.dataset.f==='all'||c.dataset.r===b.dataset.f)?'':'none');});
+</script>{% endblock %}

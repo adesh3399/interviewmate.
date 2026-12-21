@@ -1,0 +1,100 @@
+Which keyword is used to inherit a class in Java? @@ extends @@ implements @@ inherits @@ super
+Which keyword is used to implement an interface? @@ implements @@ extends @@ interface @@ uses
+What is the correct signature of the Java entry point? @@ public static void main(String[] args) @@ public void main() @@ static main(String args) @@ void start()
+What is the size of an int in Java? @@ 32 bits @@ 16 bits @@ 64 bits @@ 8 bits
+What is the default value of an int instance variable? @@ 0 @@ null @@ undefined @@ -1
+What is the default value of a boolean field? @@ false @@ true @@ null @@ 0
+Which of these is NOT a primitive type in Java? @@ String @@ int @@ char @@ boolean
+Which keyword prevents a class from being extended? @@ final @@ static @@ abstract @@ const
+What is the JVM? @@ The Java Virtual Machine that runs bytecode @@ Java Variable Manager @@ Java Visual Model @@ Java Version Manager
+Java source code is compiled into: @@ Bytecode (.class files) @@ Native machine code directly @@ Assembly language @@ A script
+Which collection does not allow duplicate elements? @@ HashSet @@ ArrayList @@ LinkedList @@ Vector
+Which legacy collection is synchronized by default? @@ Vector @@ ArrayList @@ HashMap @@ LinkedList
+What is the difference between == and equals() for Strings? @@ == compares references; equals() compares content @@ == compares content; equals() compares references @@ Both compare references @@ Both compare content
+Strings in Java are: @@ Immutable @@ Mutable @@ Primitive @@ Keywords
+Which class provides a mutable sequence of characters? @@ StringBuilder @@ String @@ CharSequence @@ Text
+What is method overloading? @@ Same method name with different parameter lists @@ Same signature redefined in a subclass @@ Hiding a static method @@ Deleting a method
+What is method overriding? @@ A subclass provides its own version of a superclass method @@ Same name with different parameters @@ Calling a method twice @@ Static binding
+Which keyword refers to the current object? @@ this @@ self @@ current @@ me
+Which keyword calls the parent class constructor? @@ super @@ parent @@ base @@ this
+Can constructors be inherited in Java? @@ No @@ Yes @@ Only public ones @@ Only default ones
+An abstract class can contain: @@ Both abstract and concrete methods @@ Only abstract methods @@ Only static methods @@ No constructors
+Can you instantiate an interface directly with new? @@ No @@ Yes @@ Only if it is empty @@ Only inside the same package
+Which access modifier is the most restrictive? @@ private @@ protected @@ public @@ default
+Which of these is a checked exception? @@ IOException @@ NullPointerException @@ ArithmeticException @@ ArrayIndexOutOfBoundsException
+Which of these is an unchecked exception? @@ NullPointerException @@ IOException @@ SQLException @@ ClassNotFoundException
+Which block always executes, even after an exception? @@ finally @@ catch @@ try @@ throw
+What is the difference between throw and throws? @@ throw raises an exception; throws declares it @@ throw declares; throws raises @@ They are identical @@ throw handles exceptions
+What does the static keyword mean? @@ The member belongs to the class, not to an instance @@ The member is constant @@ The member is private @@ The member is abstract
+Can a static method directly access instance variables? @@ No @@ Yes @@ Only if public @@ Only if final
+Which class is the root of all Java classes? @@ Object @@ Class @@ Main @@ Root
+What does hashCode() return? @@ An int hash value @@ A String @@ A boolean @@ A long
+If two objects are equal by equals(), their hashCode() values must be: @@ Equal @@ Different @@ Any value @@ Zero
+Does HashMap allow a null key? @@ Yes, one null key @@ No @@ Multiple null keys @@ Only from Java 8
+Which map preserves insertion order? @@ LinkedHashMap @@ HashMap @@ TreeMap @@ Hashtable
+Which map keeps its keys sorted? @@ TreeMap @@ HashMap @@ LinkedHashMap @@ IdentityHashMap
+Which list gives faster random access by index? @@ ArrayList @@ LinkedList @@ Both are identical @@ Neither supports it
+What does final do to a variable? @@ It can be assigned only once @@ It becomes static @@ It becomes private @@ It becomes hidden
+What is autoboxing? @@ Automatic conversion between primitives and wrapper classes @@ Conversion between strings and numbers @@ Automatic memory allocation @@ Array resizing
+What is the wrapper class for int? @@ Integer @@ Int @@ Number @@ Long
+What is the output of System.out.println(10 + 20 + "Hello");? @@ 30Hello @@ 1020Hello @@ Hello30 @@ It does not compile
+What is the output of System.out.println("Hello" + 10 + 20);? @@ Hello1020 @@ Hello30 @@ 30Hello @@ It does not compile
+What is the output of System.out.println(5 / 2);? @@ 2 @@ 2.5 @@ 3 @@ 2.0
+What is the output of System.out.println(5 / 2.0);? @@ 2.5 @@ 2 @@ 3 @@ 2.0
+What is the output of System.out.println(7 % 3);? @@ 1 @@ 2 @@ 0 @@ 3
+Which loop always executes its body at least once? @@ do-while @@ while @@ for @@ for-each
+Which keyword creates a new object? @@ new @@ create @@ make @@ alloc
+What is garbage collection? @@ Automatic reclaiming of memory used by unreachable objects @@ Manual memory freeing @@ Compiling bytecode @@ Linking libraries
+Which statement about System.gc() is correct? @@ It only requests garbage collection; it is not guaranteed @@ It forces immediate collection @@ It deletes all objects @@ It restarts the JVM
+Which package is imported automatically in every Java file? @@ java.lang @@ java.util @@ java.io @@ java.net
+Since Java 8, interfaces can contain: @@ default and static methods @@ Only constants @@ Constructors @@ Instance fields
+What is a functional interface? @@ An interface with exactly one abstract method @@ An interface with no methods @@ An interface with only static methods @@ An interface that extends a class
+Which is a valid lambda expression? @@ (a, b) -> a + b @@ (a, b) => a + b @@ lambda a, b: a + b @@ func(a, b) { a + b }
+Which Stream operation transforms each element into another value? @@ map @@ filter @@ collect @@ count
+Which Stream operation keeps only elements matching a condition? @@ filter @@ map @@ sorted @@ limit
+What is Optional used for? @@ Representing a value that may be absent @@ Optional method parameters @@ Optional semicolons @@ Optional inheritance
+Which keyword makes a method thread-safe by locking the object? @@ synchronized @@ volatile @@ atomic @@ thread
+How do you create a thread by subclassing? @@ extends Thread @@ implements Thread @@ extends Runnable @@ implements Process
+Which method does the Runnable interface declare? @@ run() @@ start() @@ execute() @@ call()
+What is the difference between start() and run()? @@ start() creates a new thread; run() executes in the current thread @@ They are identical @@ run() creates a new thread @@ start() stops the thread
+What is the default priority of a Java thread? @@ 5 @@ 1 @@ 10 @@ 0
+What is an enum in Java? @@ A special class representing a fixed set of constants @@ A loop construct @@ An exception type @@ An array type
+Which is the correct varargs declaration? @@ int... nums @@ int[]... nums @@ int nums... @@ ...int nums
+Which statement about Java arrays is true? @@ They have a fixed size once created @@ They resize automatically @@ They are immutable @@ They are always two-dimensional
+How do you get the length of an array arr? @@ arr.length @@ arr.length() @@ arr.size() @@ len(arr)
+How do you get the length of a String s? @@ s.length() @@ s.length @@ s.size() @@ len(s)
+Which method compares Strings ignoring case? @@ equalsIgnoreCase() @@ compareCase() @@ equalsNoCase() @@ ignoreCase()
+What does "abc".charAt(1) return? @@ b @@ a @@ c @@ It throws an exception
+What does "hello".substring(1, 3) return? @@ el @@ ell @@ he @@ hel
+What is the parent class of all exceptions and errors? @@ Throwable @@ Exception @@ Error @@ RuntimeException
+What does try-with-resources do? @@ Automatically closes resources that implement AutoCloseable @@ Tries several resources in turn @@ Loads resource files @@ Catches all exceptions
+What does the instanceof operator do? @@ Checks whether an object is an instance of a type @@ Creates an instance @@ Compares two classes @@ Casts an object
+What is polymorphism? @@ One interface with many implementations @@ Hiding internal data @@ Many classes in one file @@ Multiple inheritance of fields
+What is encapsulation? @@ Bundling data with methods and restricting direct access @@ Inheriting properties from a parent @@ Overloading methods @@ Repeating code in loops
+What is abstraction? @@ Hiding implementation details and exposing essentials @@ Copying code between classes @@ Using static members @@ Nesting classes
+Does Java support multiple inheritance of classes? @@ No, a class can extend only one class @@ Yes, by writing extends twice @@ Only for abstract classes @@ Only inside the same package
+How does Java achieve multiple inheritance of type? @@ Through interfaces @@ Through abstract classes @@ Through final classes @@ Through enums only
+What is a constructor? @@ A special method that initializes a new object @@ A destructor @@ A static block @@ A package
+What is the return type of a constructor? @@ It has none @@ void @@ int @@ Object
+When does a static initializer block run? @@ Once, when the class is loaded @@ For every object created @@ For every method call @@ At program exit
+What does this() do inside a constructor? @@ Calls another constructor of the same class @@ Calls the parent constructor @@ Creates a new object @@ Ends the constructor
+Which collection type follows FIFO order? @@ Queue @@ Stack @@ Set @@ Map
+Which ordering does a Stack follow? @@ LIFO @@ FIFO @@ Random @@ Sorted
+Which Iterator method checks whether another element exists? @@ hasNext() @@ next() @@ has() @@ isNext()
+Which interface does ArrayList implement? @@ List @@ Set @@ Map @@ Queue
+Which method sorts a List of Comparable items? @@ Collections.sort() @@ List.order() @@ Arrays.sortList() @@ sorted()
+What is the difference between Comparable and Comparator? @@ Comparable defines natural ordering inside the class; Comparator defines external ordering @@ Comparator is only for Strings @@ They are identical @@ Comparable is only for numbers
+Which keyword stops a method from being overridden? @@ final @@ abstract @@ override @@ extends
+What is the size of a long in Java? @@ 64 bits @@ 32 bits @@ 16 bits @@ 128 bits
+What is the default value of an object reference field? @@ null @@ 0 @@ An empty string @@ undefined
+What is the size of a char in Java? @@ 16 bits @@ 8 bits @@ 32 bits @@ 64 bits
+Which is the correct way to declare a constant? @@ public static final int MAX = 10; @@ const int MAX = 10; @@ final static MAX = 10; @@ static int MAX = 10;
+What is the rule for a public class and its file name? @@ The file must have the same name as the public class @@ The file must be named main.java @@ Any file name is allowed @@ The file name must be lowercase
+What does JDK stand for? @@ Java Development Kit @@ Java Debug Kernel @@ Java Data Kit @@ JVM Deploy Kit
+What does the JRE contain? @@ The JVM and libraries needed to run programs @@ Only the compiler @@ Only the debugger @@ An IDE
+What does the javac command do? @@ Compiles Java source into bytecode @@ Runs a Java program @@ Packages a jar @@ Generates documentation
+What does the java command do? @@ Launches the JVM to run a class @@ Compiles source code @@ Debugs code @@ Generates documentation
+What is a package in Java? @@ A namespace that groups related classes @@ A jar file @@ A loop @@ A thread
+What is the output?\nint x = 5;\nx++;\nSystem.out.println(x); @@ 6 @@ 5 @@ 4 @@ 7
+What is the output?\nint x = 5;\nSystem.out.println(x++ + ++x); @@ 12 @@ 10 @@ 11 @@ 13
+What is the output of System.out.println('a' + 1);? @@ 98 @@ a1 @@ b @@ It does not compile

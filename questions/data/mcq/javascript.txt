@@ -1,0 +1,100 @@
+Which keyword declares a block-scoped variable? @@ let @@ var @@ def @@ dim
+Which keyword declares a constant binding? @@ const @@ final @@ static @@ constant
+What does typeof null return? @@ "object" @@ "null" @@ "undefined" @@ "number"
+What does typeof undefined return? @@ "undefined" @@ "null" @@ "object" @@ "void"
+What is the output of console.log(1 + "2")? @@ "12" @@ 3 @@ "3" @@ NaN
+What is the output of console.log("5" - 2)? @@ 3 @@ "52" @@ "3" @@ NaN
+What is the output of console.log(0.1 + 0.2 === 0.3)? @@ false @@ true @@ undefined @@ It throws an error
+What does the === operator compare? @@ Value and type @@ Value only @@ Type only @@ Reference only
+What does the == operator do? @@ Compares after type coercion @@ Compares without coercion @@ Compares references only @@ Assigns a value
+What is the output of console.log(null == undefined)? @@ true @@ false @@ NaN @@ It throws an error
+What is the output of console.log(null === undefined)? @@ false @@ true @@ NaN @@ It throws an error
+What is the output of console.log(NaN === NaN)? @@ false @@ true @@ undefined @@ It throws an error
+Which function reliably checks whether a value is NaN? @@ Number.isNaN() @@ isNull() @@ NaN.check() @@ checkNaN()
+What is the output of console.log(typeof NaN)? @@ "number" @@ "NaN" @@ "undefined" @@ "object"
+Which array method adds an element to the end? @@ push() @@ pop() @@ shift() @@ unshift()
+Which array method removes the last element? @@ pop() @@ shift() @@ slice() @@ remove()
+Which array method removes the first element? @@ shift() @@ pop() @@ unshift() @@ slice()
+Which array method adds an element to the beginning? @@ unshift() @@ shift() @@ push() @@ concat()
+What does Array.prototype.map() return? @@ A new array @@ The original array modified @@ A single value @@ undefined
+What does Array.prototype.filter() return? @@ A new array of elements that pass the test @@ A boolean @@ The first match @@ A count
+What does reduce() do? @@ Reduces an array to a single value @@ Filters elements @@ Sorts elements @@ Reverses elements
+What does find() return? @@ The first element that matches @@ All matching elements @@ The index of the match @@ A boolean
+What does Array.isArray([]) return? @@ true @@ false @@ undefined @@ "array"
+What does includes() check? @@ Whether an array contains a value @@ The index of a value @@ The type of a value @@ The length of an array
+What is the difference between slice() and splice()? @@ slice() returns a copy without changing the array; splice() modifies it @@ They are identical @@ slice() modifies the array; splice() copies @@ splice() only reads
+How do you get the number of elements in an array arr? @@ arr.length @@ arr.size() @@ arr.count @@ len(arr)
+Which array method joins elements into a string? @@ join() @@ concat() @@ merge() @@ combine()
+What does JSON.stringify() do? @@ Converts a value to a JSON string @@ Parses a JSON string @@ Sorts an object @@ Encrypts an object
+What does JSON.parse() do? @@ Converts a JSON string into a value @@ Converts an object into a string @@ Validates HTML @@ Fetches data
+What is a closure? @@ A function that remembers variables from its outer scope @@ A closed object @@ A loop construct @@ A module
+What is hoisting? @@ Declarations being moved to the top of their scope @@ Moving files between folders @@ Sorting variables @@ Importing modules
+What is logged?\nconsole.log(x);\nvar x = 5; @@ undefined @@ 5 @@ ReferenceError @@ null
+What is logged?\nconsole.log(y);\nlet y = 5; @@ ReferenceError @@ undefined @@ 5 @@ null
+What is the temporal dead zone? @@ The period before a let/const declaration where it cannot be accessed @@ A DOM region @@ A timer feature @@ A type-checking zone
+Which is valid arrow function syntax? @@ (a, b) => a + b @@ (a, b) -> a + b @@ => (a, b) a + b @@ func(a, b) => a + b
+Do arrow functions have their own this? @@ No, they use the surrounding this @@ Yes, always @@ Only inside classes @@ Only in strict mode
+What does this refer to in a plain function call in non-strict mode? @@ The global object @@ The function itself @@ undefined always @@ The caller's parent
+What is the difference between call() and apply()? @@ call() takes arguments individually; apply() takes an array @@ They are identical @@ call() takes an array; apply() takes none @@ apply() cannot set this
+What does bind() return? @@ A new function with a fixed this @@ The result of the call @@ A class @@ A promise
+What is an IIFE? @@ A function that runs immediately after it is defined @@ An imported function @@ An inline event handler @@ An iterator
+What is a callback function? @@ A function passed to another function to be called later @@ A function's return value @@ A loop @@ A class
+What is a Promise? @@ An object representing the eventual result of an async operation @@ A variable type @@ A loop @@ A timer
+Which are the states of a Promise? @@ pending, fulfilled, rejected @@ start, run, end @@ open, closed @@ ready, busy
+What does an async function always return? @@ A Promise @@ undefined @@ A callback @@ A string
+Where can await be used? @@ Inside async functions and top-level module code @@ Anywhere @@ Only inside loops @@ Only inside classes
+What does Promise.all() do? @@ Waits for all promises and rejects if any rejects @@ Returns the first settled promise @@ Runs promises sequentially @@ Ignores rejections
+What does Promise.race() do? @@ Settles with the first promise to settle @@ Waits for all promises @@ Runs them sequentially @@ Cancels the slowest
+What does setTimeout(fn, 1000) do? @@ Runs fn once after about one second @@ Runs fn every second @@ Runs fn immediately @@ Blocks for one second
+What does setInterval() do? @@ Repeatedly runs a function at a fixed interval @@ Runs once @@ Runs immediately @@ Waits for a promise
+What is the event loop? @@ The mechanism that runs async callbacks from queues when the stack is empty @@ A for loop @@ A DOM feature @@ A compiler step
+What is the output order?\nconsole.log(1);\nsetTimeout(() => console.log(2), 0);\nconsole.log(3); @@ 1 3 2 @@ 1 2 3 @@ 2 1 3 @@ 3 1 2
+Which method selects an element by its id? @@ document.getElementById() @@ document.getId() @@ document.selectId() @@ document.id()
+What does querySelector() return? @@ The first matching element @@ All matching elements @@ An array @@ A boolean
+What does querySelectorAll() return? @@ A NodeList of all matches @@ The first match @@ A boolean @@ A string
+How do you change an element's text? @@ element.textContent = "x" @@ element.text("x") @@ element.changeText("x") @@ element.write("x")
+Which call attaches a click handler? @@ element.addEventListener("click", fn) @@ element.listen("click", fn) @@ element.attachClick(fn) @@ element.bind("click", fn)
+What does event.preventDefault() do? @@ Stops the browser's default action @@ Stops event bubbling @@ Deletes the event @@ Reloads the page
+What does event.stopPropagation() do? @@ Stops the event from bubbling up @@ Prevents the default action @@ Cancels a timer @@ Reloads the page
+What is event bubbling? @@ An event travelling from the target up through its ancestors @@ An event travelling from the root down @@ An event travelling sideways @@ An event that never propagates
+What is event delegation? @@ Handling events on a parent element for its children @@ Delegating functions to workers @@ Removing event listeners @@ Creating custom events
+How long does localStorage data last? @@ Until it is cleared, across sessions @@ Until the tab closes @@ One hour @@ Until refresh
+How long does sessionStorage data last? @@ For the lifetime of the tab session @@ Forever @@ Across all browsers @@ One day
+Which browser storage is sent to the server with every HTTP request? @@ Cookies @@ localStorage @@ sessionStorage @@ IndexedDB
+What does fetch() return? @@ A Promise that resolves to a Response @@ Parsed JSON @@ XML @@ A string
+What does response.json() return? @@ A Promise that resolves to parsed JSON @@ Parsed JSON directly @@ A string @@ A Blob
+What is destructuring? @@ Unpacking values from arrays or objects into variables @@ Deleting properties @@ Looping over keys @@ Cloning an object
+What is logged?\nconst [a, b] = [1, 2];\nconsole.log(b); @@ 2 @@ 1 @@ undefined @@ [1, 2]
+Which operator is the spread operator? @@ ... @@ -- @@ ** @@ &&
+Which is the correct rest-parameter syntax? @@ function f(...args) @@ function f(args...) @@ function f(*args) @@ function f(args[])
+Which syntax creates a template literal? @@ `Hello ${name}` @@ "Hello {name}" @@ 'Hello #{name}' @@ "Hello %name"
+What is optional chaining? @@ obj?.prop @@ obj??prop @@ obj!.prop @@ obj.?prop
+What does the nullish coalescing operator look like? @@ a ?? b @@ a ?: b @@ a ?. b @@ a !! b
+What is the output of console.log(null ?? "d")? @@ "d" @@ null @@ undefined @@ ""
+What is the output of console.log(0 || "x")? @@ "x" @@ 0 @@ false @@ undefined
+What is the output of console.log(0 ?? "x")? @@ 0 @@ "x" @@ null @@ undefined
+What are truthy values? @@ Values that become true in a boolean context @@ Only the value true @@ Only non-zero numbers @@ Only strings
+Which list contains only falsy values? @@ 0, "", null, undefined, NaN @@ [], {}, 0 @@ "0", "false", null @@ 1, true, "a"
+What is the output of console.log([] + [])? @@ "" @@ [] @@ 0 @@ undefined
+What is the output of console.log(typeof [])? @@ "object" @@ "array" @@ "list" @@ "undefined"
+What does [1, 2, 3].indexOf(4) return? @@ -1 @@ 0 @@ undefined @@ null
+What is a prototype in JavaScript? @@ An object from which other objects inherit properties @@ A class instance @@ A function type @@ A module
+Which JavaScript version introduced the class keyword? @@ ES6 @@ ES5 @@ ES3 @@ ES2020
+Which method creates an object with a chosen prototype? @@ Object.create() @@ Object.make() @@ Object.build() @@ new Object.proto()
+What does Object.keys(obj) return? @@ An array of the object's own enumerable property names @@ An array of values @@ An array of entries @@ The number of keys
+What does Object.freeze() do? @@ Makes an object shallowly immutable @@ Deletes the object @@ Deep clones the object @@ Only seals the object
+How do you make a shallow copy of an object? @@ {...obj} @@ obj.clone() @@ copy(obj) @@ obj.dup()
+Which built-in function makes a deep clone? @@ structuredClone(obj) @@ obj.deepCopy() @@ clone.deep(obj) @@ JSON.copy(obj)
+Which is the ES module import syntax? @@ import x from "./x.js" @@ const x = require("./x.js") @@ include "./x.js" @@ using x
+Which is the CommonJS import syntax? @@ const x = require("x") @@ import x from "x" @@ load x @@ using x
+What does export default do? @@ Exports one main value from a module @@ Exports every value @@ Makes a global variable @@ Does nothing
+What does "use strict" do? @@ Enables stricter parsing and error handling @@ Makes code faster @@ Enables debugging @@ Switches to TypeScript
+Which of these is NOT a JavaScript data type? @@ float @@ boolean @@ bigint @@ undefined
+What is a Symbol? @@ A unique and immutable primitive value @@ A string alias @@ A function type @@ A class
+What is an advantage of Map over a plain object? @@ Keys can be of any type and order is preserved @@ Map only allows string keys @@ Maps are always faster @@ Maps cannot be iterated
+What does a Set store? @@ Unique values @@ Key-value pairs @@ Duplicate values @@ Only functions
+What is the output of console.log([10, 9, 1].sort())? @@ [1, 10, 9] @@ [1, 9, 10] @@ [10, 9, 1] @@ [9, 10, 1]
+What does Array.from("abc") return? @@ ["a", "b", "c"] @@ "abc" @@ ["abc"] @@ It throws an error
+What is debouncing? @@ Delaying a function until activity has paused @@ Making a function faster @@ Cancelling all events @@ Looping a function
+What is the output of console.log(typeof function(){})? @@ "function" @@ "object" @@ "undefined" @@ "method"
+What does Array.prototype.sort() do by default? @@ Sorts elements as strings in ascending order @@ Sorts numbers numerically @@ Sorts in descending order @@ Does nothing

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Interview{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ iv.category.icon }} {{ iv.category.name }} interview</h1><p class="muted">Answer like you would out loud. Aim for 3 to 6 sentences with an example.</p></div>
+  <span class="badge">Question <span id="cur">1</span> of {{ responses|length }}</span></div>
+<form method="post" id="f" data-loading>{% csrf_token %}
+  <div class="stepper" id="stepper">{% for r in responses %}<i></i>{% endfor %}</div>
+  {% for r in responses %}
+  <div class="card qpane {% if forloop.first %}active{% endif %}">
+    <p class="muted small">Question {{ forloop.counter }}</p>
+    <h2 style="font-size:1.35rem">{{ r.question.text }}</h2>
+    <textarea class="answer" name="a{{ r.pk }}" placeholder="Type your answer here...">{{ r.answer }}</textarea>
+    <p class="muted small"><span class="wc">0</span> words</p>
+  </div>{% endfor %}
+  <div class="row between"><button type="button" class="btn ghost" id="prev">← Previous</button>
+    <button type="button" class="btn" id="next">Next →</button><button class="btn" type="submit" id="finish" style="display:none">Finish &amp; see model answers ✓</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+const panes=[...document.querySelectorAll('.qpane')],steps=[...document.querySelectorAll('#stepper i')];let i=0;
+function show(n){i=Math.max(0,Math.min(n,panes.length-1));panes.forEach((p,k)=>p.classList.toggle('active',k===i));
+ document.getElementById('cur').textContent=i+1;document.getElementById('prev').style.visibility=i?'visible':'hidden';
+ document.getElementById('next').style.display=i===panes.length-1?'none':'';document.getElementById('finish').style.display=i===panes.length-1?'':'none';mark();}
+function mark(){panes.forEach((p,k)=>{const t=p.querySelector('textarea').value.trim();steps[k].classList.toggle('done',t.length>0);p.querySelector('.wc').textContent=t?t.split(/\s+/).length:0;});}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+panes.forEach(p=>p.querySelector('textarea').addEventListener('input',mark));show(0);
+</script>{% endblock %}

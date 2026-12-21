@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block title %}Coding practice{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Coding <span class="gradient-text">practice</span></h1>
+  <p class="muted">{{ total }} problems. Write Python in the browser and run it against test cases.</p></div>
+  <div style="min-width:260px"><div class="row between small"><b>Your progress</b><span>{{ solved }} / {{ total }} solved</span></div>
+  <div class="progress"><span data-w="{% widthratio solved total 100 %}"></span></div></div></div>
+<div class="grid g3" style="margin-bottom:1rem">
+{% for name, key, done, all in levels %}<div class="card"><div class="row between"><span class="badge {{ key }}">{{ name }}</span><b>{{ done }}/{{ all }}</b></div>
+  <div class="progress" style="margin-top:.6rem"><span data-w="{% widthratio done all 100 %}"></span></div></div>{% endfor %}
+</div>
+<div class="row" style="margin-bottom:.4rem">
+  <input id="s" class="search" type="search" placeholder="🔍  Search problems...">
+  <select id="topic" class="input"><option value="">All topics</option>{% for t in topics %}<option>{{ t }}</option>{% endfor %}</select>
+  <select id="status" class="input"><option value="">Any status</option><option value="todo">Todo</option><option value="attempted">Attempted</option><option value="solved">Solved</option></select>
+  <button class="btn ghost sm" id="rand" type="button">🎲 Random problem</button>
+</div>
+<div class="chips" id="lv"><button class="chip active" data-l="">All levels</button><button class="chip" data-l="E">Easy</button><button class="chip" data-l="M">Medium</button><button class="chip" data-l="H">Hard</button></div>
+<div class="card" style="padding:.4rem 1rem"><table class="plist"><thead><tr><th style="width:50px">#</th><th>Title</th><th>Topic</th><th>Level</th><th>Status</th></tr></thead><tbody>
+{% for p in problems %}
+<tr data-t="{{ p.title|lower }}" data-topic="{{ p.topic }}" data-l="{{ p.difficulty }}" data-s="{{ p.status }}" data-url="{% url 'coding:detail' p.slug %}">
+  <td class="muted">{{ forloop.counter }}</td><td><a href="{% url 'coding:detail' p.slug %}"><b>{{ p.title }}</b></a></td><td class="muted">{{ p.topic }}</td>
+  <td><span class="badge {{ p.difficulty }}">{{ p.get_difficulty_display }}</span></td>
+  <td>{% if p.status == 'solved' %}<span class="badge ok">✓ Solved</span>{% elif p.status == 'attempted' %}<span class="badge M">Attempted</span>{% else %}<span class="muted small">Todo</span>{% endif %}</td></tr>
+{% endfor %}</tbody></table><p id="none" class="center muted" style="display:none;padding:1.5rem">No problems match your filters.</p></div>
+{% endblock %}
+{% block scripts %}<script>
+const s=document.getElementById('s'),tp=document.getElementById('topic'),st=document.getElementById('status'),lv=document.getElementById('lv');let lvl='';
+function f(){const t=s.value.trim().toLowerCase();let n=0;document.querySelectorAll('tbody tr').forEach(r=>{
+ const ok=r.dataset.t.includes(t)&&(!tp.value||r.dataset.topic===tp.value)&&(!st.value||r.dataset.s===st.value)&&(!lvl||r.dataset.l===lvl);r.style.display=ok?'':'none';n+=ok;});
+ document.getElementById('none').style.display=n?'none':'block';}
+[s,tp,st].forEach(e=>e.addEventListener('input',f));
+lv.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;lv.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');lvl=b.dataset.l;f();});
+document.getElementById('rand').addEventListener('click',()=>{const rows=[...document.querySelectorAll('tbody tr')].filter(r=>r.dataset.s!=='solved'&&r.style.display!=='none');
+ if(rows.length)location.href=rows[Math.floor(Math.random()*rows.length)].dataset.url;});
+</script>{% endblock %}

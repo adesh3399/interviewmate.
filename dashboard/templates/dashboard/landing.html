@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Crack your first interview{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="blob b1" style="opacity:.35"></div><div class="blob b2" style="opacity:.35"></div>
+  <div style="position:relative">
+    <span class="pill" style="background:rgba(255,255,255,.2);padding:.3rem .9rem;border-radius:99px;font-weight:700">🎓 Built for freshers</span>
+    <h1 style="margin-top:1rem">Crack your interview in<br><span class="typing" data-typing='["Python","Java","SQL","JavaScript","Django","C++"]'></span></h1>
+    <p>Language-wise tests, 300+ coding problems, 300+ mock interview questions and a dashboard that tracks your growth.</p>
+    {% if user.is_authenticated %}<a class="btn" href="{% url 'dashboard:home' %}">Go to dashboard →</a>
+    {% else %}<a class="btn" href="{% url 'register' %}">Get started free →</a> <a class="btn ghost" href="{% url 'login' %}">I have an account</a>{% endif %}
+  </div>
+</section>
+<div class="grid g4">
+  <div class="card center reveal"><div class="stat"><div class="num gradient-text" data-count="800" data-suffix="+">0</div><div class="lbl">Test questions</div></div></div>
+  <div class="card center reveal"><div class="stat"><div class="num gradient-text" data-count="318" data-suffix="+">0</div><div class="lbl">Coding problems</div></div></div>
+  <div class="card center reveal"><div class="stat"><div class="num gradient-text" data-count="300" data-suffix="+">0</div><div class="lbl">Interview questions</div></div></div>
+  <div class="card center reveal"><div class="stat"><div class="num gradient-text" data-count="20" data-suffix="">0</div><div class="lbl">Topics &amp; domains</div></div></div>
+</div>
+<h2 class="section-title">Everything you need in one place</h2>
+<div class="grid g3">
+  <div class="card hover feature reveal"><div class="ico">📝</div><div><h3>Multiple-choice tests</h3><p class="muted">Python, Java, JavaScript, C, C++, HTML &amp; CSS, SQL and Django with timers and detailed explanations.</p></div></div>
+  <div class="card hover feature reveal"><div class="ico">💻</div><div><h3>Coding practice</h3><p class="muted">Write Python in the browser and run it against hidden test cases instantly.</p></div></div>
+  <div class="card hover feature reveal"><div class="ico">🎤</div><div><h3>Mock interviews</h3><p class="muted">Languages, databases, tools and domains like HR, DSA, DevOps and testing.</p></div></div>
+  <div class="card hover feature reveal"><div class="ico">🔥</div><div><h3>Streaks &amp; XP</h3><p class="muted">Stay consistent with daily goals, levels and achievement badges.</p></div></div>
+  <div class="card hover feature reveal"><div class="ico">📊</div><div><h3>Smart dashboard</h3><p class="muted">Skill radar, score trends and an activity heatmap show exactly what to improve.</p></div></div>
+  <div class="card hover feature reveal"><div class="ico">🌗</div><div><h3>Light &amp; dark mode</h3><p class="muted">Comfortable practice at any time of day.</p></div></div>
+</div>
+{% endblock %}

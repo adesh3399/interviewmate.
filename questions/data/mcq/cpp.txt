@@ -1,0 +1,100 @@
+Which header is required for cout? @@ iostream @@ stdio.h @@ conio.h @@ stream
+Which operator is the stream insertion operator? @@ << @@ >> @@ -> @@ ::
+Which operator is the stream extraction operator? @@ >> @@ << @@ ?: @@ ->
+Which operator is the scope resolution operator? @@ :: @@ : @@ -> @@ .
+Which keyword allocates an object dynamically on the heap? @@ new @@ malloc @@ alloc @@ create
+What does the delete operator do? @@ Frees memory allocated with new @@ Deletes a variable name @@ Removes a file @@ Clears the screen
+Which operator must free memory allocated with new[]? @@ delete[] @@ delete @@ free @@ remove[]
+What is a reference in C++? @@ An alias for an existing variable @@ A pointer to a pointer @@ A copy of a variable @@ A constant
+Which declares a reference to x? @@ int &r = x; @@ int *r = x; @@ int r& = x; @@ ref int r = x;
+Can a C++ reference be null? @@ No, it must refer to a valid object @@ Yes, always @@ Only const references @@ Only global references
+How do pointers differ from references? @@ Pointers can be reassigned and can be null; references cannot @@ They are identical @@ References can be null @@ Pointers cannot be reassigned
+What is a class? @@ A user-defined type bundling data and functions @@ A function @@ A variable @@ A macro
+What is the default access level of class members? @@ private @@ public @@ protected @@ There is none
+What is the default access level of struct members? @@ public @@ private @@ protected @@ There is none
+What is the name of a constructor? @@ The same as the class name @@ init @@ new @@ constructor
+What is the correct destructor syntax? @@ ~ClassName() @@ ClassName~() @@ delete ClassName() @@ destroy()
+When is a destructor called? @@ When an object goes out of scope or is deleted @@ At program start @@ Never automatically @@ At compile time
+What is the signature of a copy constructor? @@ ClassName(const ClassName&) @@ ClassName(ClassName) @@ ClassName(*ClassName) @@ copy(ClassName)
+What is the Rule of Three? @@ If you define a destructor, copy constructor or copy assignment, you likely need all three @@ A class needs three constructors @@ Use three loops per function @@ Use three namespaces
+Which C++ standard introduced move semantics? @@ C++11 @@ C++98 @@ C++03 @@ C++20
+Which syntax declares an rvalue reference? @@ T&& @@ T& @@ T* @@ T**
+What does std::move do? @@ Casts an object to an rvalue so it can be moved @@ Moves a file @@ Copies an object @@ Deletes an object
+How do you declare public inheritance from A? @@ class B : public A @@ class B extends A @@ class B inherits A @@ class B -> A
+What is the purpose of a virtual function? @@ Runtime polymorphism @@ Faster execution @@ Saving memory @@ Static binding
+What is the syntax of a pure virtual function? @@ virtual void f() = 0; @@ virtual void f() {} @@ void f() = null; @@ abstract void f();
+What makes a class abstract in C++? @@ At least one pure virtual function @@ Only static members @@ No constructors @@ No data members
+When do you need a virtual destructor? @@ When deleting a derived object through a base pointer @@ Always @@ Never @@ Only for structs
+What is function overloading? @@ Several functions with the same name but different parameters @@ Same signature in a subclass @@ Changing only the return type @@ Overriding a virtual function
+Which keyword is used to overload an operator? @@ operator @@ overload @@ op @@ override
+Which operator cannot be overloaded? @@ :: @@ + @@ << @@ []
+What is a friend function? @@ A non-member function that can access private members @@ A member function @@ A static function @@ A virtual function
+What is a static data member? @@ One copy shared by all objects of the class @@ One copy per object @@ A constant @@ A local variable
+What does a const member function promise? @@ It does not modify the object's state @@ It cannot be called @@ It is static @@ It is virtual
+What does the inline keyword suggest? @@ Substituting the function body at the call site @@ Running the function asynchronously @@ Making it slower @@ Making it virtual
+What is the purpose of a namespace? @@ To avoid name collisions @@ To speed up code @@ To save memory @@ To create loops
+What does using namespace std; do? @@ Lets you use std names without the std:: prefix @@ Imports the library @@ Compiles the code @@ Nothing
+Which syntax declares a function template? @@ template <typename T> @@ template(T) @@ generic<T> @@ <T> template
+What does STL stand for? @@ Standard Template Library @@ Standard Type List @@ Simple Template Library @@ Static Type Library
+What is std::vector? @@ A dynamic array @@ A fixed-size array @@ A linked list @@ A map
+Which method appends an element to a vector? @@ push_back() @@ add() @@ append() @@ insert_back()
+Which method returns the number of elements in a vector? @@ size() @@ length() @@ count() @@ len()
+Which method removes the last element of a vector? @@ pop_back() @@ remove() @@ delete() @@ pop()
+What is the difference between a vector's size and capacity? @@ Capacity is allocated space; size is the number of elements @@ They are the same @@ Size is allocated space @@ Capacity is the largest element
+What does std::map store? @@ Key-value pairs sorted by key @@ Unsorted values @@ Only keys @@ Only values
+What data structure does unordered_map use? @@ A hash table @@ A red-black tree @@ An array @@ A heap
+What does std::set store? @@ Unique elements in sorted order @@ Duplicate elements @@ Key-value pairs @@ Unsorted elements
+Which operations does std::stack provide? @@ push, pop, top @@ enqueue, dequeue @@ add, remove @@ get, set
+Which operations does std::queue provide? @@ push, pop, front @@ top, pop @@ peek only @@ get, set
+What is the default ordering of std::priority_queue? @@ Max-heap @@ Min-heap @@ Sorted list @@ FIFO
+What is std::list? @@ A doubly linked list @@ A dynamic array @@ A tree @@ A hash table
+Which function sorts a range in the STL? @@ std::sort() @@ sorted() @@ order() @@ std::arrange()
+Which header declares std::sort? @@ <algorithm> @@ <algo> @@ <sort> @@ <stl>
+Which member returns an iterator to the first element? @@ begin() @@ start() @@ first() @@ front()
+What does the auto keyword do for variables? @@ Deduces the type from the initializer @@ Frees memory automatically @@ Creates automatic loops @@ Deletes the variable
+Which is the range-based for loop syntax? @@ for (auto x : v) @@ foreach (auto x in v) @@ for x in v @@ for (x in v)
+What does nullptr replace? @@ NULL @@ void @@ 0 as an integer @@ None
+Which smart pointer represents unique ownership? @@ unique_ptr @@ single_ptr @@ one_ptr @@ owner_ptr
+What does shared_ptr provide? @@ Reference-counted shared ownership @@ Unique ownership @@ A raw pointer @@ A weak reference
+What is weak_ptr used for? @@ Breaking circular references between shared_ptrs @@ Unique ownership @@ Raw memory access @@ Faster allocation
+Which header declares smart pointers? @@ <memory> @@ <smart> @@ <ptr> @@ <pointer>
+What does RAII stand for? @@ Resource Acquisition Is Initialization @@ Random Access In Iteration @@ Resource Allocation Is Immediate @@ Runtime Allocation Is Inline
+Which keywords handle exceptions in C++? @@ try, catch, throw @@ try, except, raise @@ begin, rescue, end @@ try, handle, throw
+Which syntax catches any exception type? @@ catch (...) @@ catch (*) @@ catch (all) @@ catch ()
+What does noexcept specify? @@ The function does not throw exceptions @@ The function always throws @@ The function catches everything @@ The function ignores errors
+Which is a valid lambda expression? @@ [](int a) { return a; } @@ (int a) => a @@ lambda a: a @@ ->(a) { a }
+What is special about constexpr? @@ It can be evaluated at compile time @@ It is the same as const @@ It is evaluated only at runtime @@ It is only for classes
+What is an enum class? @@ A scoped, strongly typed enumeration @@ A class of enums @@ An old-style enum @@ A struct
+What is the only real difference between struct and class? @@ Default access level @@ Memory layout @@ Speed @@ Ability to inherit
+Which technique solves the diamond problem? @@ Virtual inheritance @@ Final classes @@ Static members @@ Friend functions
+Does C++ support multiple inheritance? @@ Yes @@ No @@ Only for interfaces @@ Only for structs
+What does final on a class do? @@ Prevents it from being inherited @@ Makes it constant @@ Makes it static @@ Makes it virtual
+What does the override specifier do? @@ Ensures the function overrides a base virtual function @@ Hides the base function @@ Overloads the function @@ Deletes the function
+What is the output of cout << 5 / 2;? @@ 2 @@ 2.5 @@ 3 @@ 2.0
+What is the output of cout << 5 / 2.0;? @@ 2.5 @@ 2 @@ 3 @@ 2.50
+What is the output of cout << (3 > 2);? @@ 1 @@ true @@ 0 @@ 3
+What does std::endl do? @@ Inserts a newline and flushes the stream @@ Only inserts a newline @@ Ends the loop @@ Ends the program
+What does cin read from? @@ Standard input @@ Standard output @@ A file @@ Command-line arguments
+What does getline() do? @@ Reads an entire line of input @@ Reads one character @@ Reads an integer @@ Reads one word
+Which member returns a std::string's length? @@ length() or size() @@ len @@ strlen(s) only @@ count
+Which operator concatenates std::string objects? @@ + @@ & @@ . @@ ++
+Which function converts an int to std::string? @@ std::to_string @@ itoa @@ string(int) @@ str()
+Which function converts a string to an int? @@ std::stoi @@ parseInt @@ int() @@ toInt
+Which declares a 2D dynamic array of ints? @@ vector<vector<int>> @@ int[][] new @@ vector2d<int> @@ matrix<int>
+How do you read the parts of a std::pair? @@ .first and .second @@ [0] and [1] @@ .a and .b @@ .x and .y
+Which function swaps two values? @@ std::swap @@ exchange @@ switch @@ interchange
+What is a dangling reference? @@ A reference to an object that no longer exists @@ A null reference @@ A const reference @@ A global reference
+How does new differ from malloc? @@ new calls constructors; malloc does not @@ They are identical @@ malloc calls constructors @@ new returns void*
+How is heap memory released in modern C++? @@ Manually with delete or automatically by smart pointers @@ Automatically always @@ Never @@ At compile time
+Which allocation is generally faster? @@ Stack allocation @@ Heap allocation @@ They are equal @@ It depends only on the OS
+What is object slicing? @@ Copying a derived object into a base object and losing derived parts @@ Cutting a string @@ Deleting part of an array @@ Splitting a vector
+What does the this pointer refer to? @@ The current object @@ The class @@ A static member @@ A null pointer
+What is a member initializer list used for? @@ Initializing members before the constructor body runs @@ Listing members @@ Initializing arrays only @@ Declaring templates
+Which declaration is a constant pointer to an int? @@ int* const p @@ const int* p @@ int const* p @@ const int const p
+What is the purpose of a header guard? @@ Preventing multiple inclusion of a header @@ Encrypting headers @@ Speeding up the CPU @@ Hiding code
+What does #pragma once do? @@ Prevents a header from being included more than once @@ Runs code once @@ Compiles once @@ Optimizes code
+What is undefined behavior? @@ Behavior the C++ standard does not define @@ A compile error @@ An exception @@ A warning
+Which is the C++ style cast for related types at compile time? @@ static_cast<T>(x) @@ (T)x only @@ cast<T>(x) @@ T.cast(x)
+What is dynamic_cast used for? @@ Safe downcasting using runtime type information @@ Compile-time conversion @@ Removing const @@ Converting integers
+Which cast removes constness? @@ const_cast @@ static_cast @@ reinterpret_cast @@ dynamic_cast
+What is the amortized time complexity of vector::push_back? @@ O(1) @@ O(n) @@ O(log n) @@ O(n^2)

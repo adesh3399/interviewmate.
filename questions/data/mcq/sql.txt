@@ -1,0 +1,100 @@
+What does SQL stand for? @@ Structured Query Language @@ Simple Query Language @@ Standard Question Language @@ Sequential Query Logic
+Which statement retrieves data from a table? @@ SELECT @@ GET @@ FETCH @@ EXTRACT
+Which statement adds new rows to a table? @@ INSERT INTO @@ ADD ROW @@ PUT @@ APPEND
+Which statement modifies existing rows? @@ UPDATE @@ MODIFY @@ CHANGE @@ ALTER ROW
+Which statement removes rows from a table? @@ DELETE @@ REMOVE @@ DROP ROW @@ ERASE
+Which statement removes a table and its structure completely? @@ DROP TABLE @@ DELETE TABLE @@ REMOVE TABLE @@ TRUNCATE ROW
+How does TRUNCATE differ from DELETE? @@ TRUNCATE removes all rows quickly and has no WHERE clause @@ They are identical @@ TRUNCATE supports WHERE @@ DELETE removes the table
+Which commands are DDL? @@ CREATE, ALTER, DROP @@ SELECT, INSERT @@ GRANT, REVOKE @@ COMMIT, ROLLBACK
+Which commands are DML? @@ INSERT, UPDATE, DELETE @@ CREATE, DROP @@ COMMIT, ROLLBACK @@ GRANT, REVOKE
+Which commands are DCL? @@ GRANT, REVOKE @@ SELECT, UPDATE @@ CREATE, ALTER @@ COMMIT, SAVEPOINT
+Which commands are TCL? @@ COMMIT, ROLLBACK, SAVEPOINT @@ CREATE, DROP @@ SELECT, INSERT @@ GRANT, REVOKE
+Which clause filters rows before grouping? @@ WHERE @@ HAVING @@ FILTER @@ LIMIT
+Which clause sorts the result set? @@ ORDER BY @@ SORT BY @@ GROUP BY @@ ARRANGE BY
+What is the default sort order of ORDER BY? @@ Ascending @@ Descending @@ Random @@ By primary key
+Which clause groups rows with the same values? @@ GROUP BY @@ ORDER BY @@ CLUSTER BY @@ SET
+Which clause filters groups after aggregation? @@ HAVING @@ WHERE @@ FILTER @@ LIMIT
+Which keyword removes duplicate rows from a SELECT result? @@ DISTINCT @@ UNIQUE @@ NODUP @@ SINGLE
+What does LIMIT do? @@ Restricts the number of rows returned @@ Filters rows by value @@ Sorts rows @@ Joins tables
+Which expression counts all rows? @@ COUNT(*) @@ SUM(*) @@ TOTAL(*) @@ NUMBER(*)
+What does COUNT(column) ignore? @@ NULL values @@ Zeros @@ Duplicates @@ Spaces
+Which function returns the average of a column? @@ AVG() @@ MEAN() @@ AVERAGE() @@ MID()
+Which function returns the highest value? @@ MAX() @@ TOP() @@ HIGH() @@ LARGEST()
+What does SUM() do? @@ Adds the values of a numeric column @@ Counts rows @@ Concatenates strings @@ Averages values
+What does LIKE '%a' match? @@ Values ending with a @@ Values starting with a @@ Values containing a @@ Values equal to a
+What does LIKE 'a%' match? @@ Values starting with a @@ Values ending with a @@ Values containing a @@ Values equal to a
+What does the _ wildcard match in LIKE? @@ Exactly one character @@ Any number of characters @@ Zero characters @@ A literal underscore only
+What does the IN operator do? @@ Matches any value in a list @@ Inserts a value @@ Joins tables @@ Counts values
+What does BETWEEN do? @@ Selects values within an inclusive range @@ Selects values outside a range @@ Selects values above a limit @@ Selects values below a limit
+Which condition tests for NULL? @@ IS NULL @@ = NULL @@ EQUALS NULL @@ == NULL
+What does NULL = NULL evaluate to? @@ NULL (unknown) @@ TRUE @@ FALSE @@ 0
+How do AND and OR differ? @@ AND requires both conditions; OR requires at least one @@ AND requires at least one; OR requires both @@ They are the same @@ AND negates the condition
+Which properties does a PRIMARY KEY have? @@ Unique and not NULL @@ Can contain duplicates @@ Can be NULL @@ Multiple per table
+What is a FOREIGN KEY? @@ A column referencing the primary key of another table @@ A unique column @@ An index @@ A composite column only
+What does a UNIQUE constraint enforce? @@ No duplicate values in the column @@ No NULL values @@ A default value @@ A range check
+What does NOT NULL enforce? @@ The column cannot contain NULL @@ The column must be unique @@ The column has a default @@ The column is indexed
+What does the DEFAULT constraint do? @@ Supplies a value when none is given @@ Forces NULL @@ Makes the column unique @@ Creates a key
+What does a CHECK constraint do? @@ Validates values against a condition @@ Counts rows @@ Joins tables @@ Creates an index
+What does AUTO_INCREMENT do in MySQL? @@ Generates sequential numbers automatically @@ Deletes rows automatically @@ Commits automatically @@ Joins tables automatically
+What does INNER JOIN return? @@ Rows that match in both tables @@ All rows of the left table @@ All rows of the right table @@ All rows of both tables
+What does LEFT JOIN return? @@ All rows from the left table plus matches from the right @@ Only matching rows @@ All rows from the right table @@ A Cartesian product
+What does RIGHT JOIN return? @@ All rows from the right table plus matches from the left @@ All rows from the left table @@ Only matching rows @@ A Cartesian product
+What does FULL OUTER JOIN return? @@ All rows from both tables, matched where possible @@ Only matching rows @@ Only left rows @@ A Cartesian product
+What does CROSS JOIN produce? @@ The Cartesian product of both tables @@ Only matching rows @@ Only left rows @@ A union of rows
+What is a self join? @@ Joining a table with itself @@ Joining two different tables @@ A union of tables @@ A subquery
+What does UNION do? @@ Combines results and removes duplicates @@ Combines results keeping duplicates @@ Joins columns side by side @@ Returns common rows
+What does UNION ALL do? @@ Combines results and keeps duplicates @@ Removes duplicates @@ Joins columns @@ Filters rows
+What does INTERSECT return? @@ Rows common to both queries @@ All rows from both queries @@ Rows only in the first query @@ Rows only in the second query
+What does EXCEPT (or MINUS) return? @@ Rows in the first query that are not in the second @@ Rows common to both @@ All rows @@ No rows
+What is a subquery? @@ A query nested inside another query @@ A join type @@ A view @@ An index
+What is a correlated subquery? @@ A subquery that references columns of the outer query @@ A subquery that runs independently @@ A subquery without SELECT @@ A subquery without WHERE
+What does EXISTS test? @@ Whether a subquery returns any rows @@ Whether a table exists in the database @@ Whether a column is NULL @@ Whether a value is unique
+What do ANY and ALL do? @@ Compare a value against the results of a subquery @@ Sort results @@ Join tables @@ Limit rows
+What is a view? @@ A virtual table defined by a query @@ A physical table @@ An index @@ A trigger
+What is the purpose of an index? @@ To speed up data retrieval @@ To store backups @@ To enforce foreign keys @@ To compress data
+What is a downside of indexes? @@ They slow down writes and use extra storage @@ They slow down all reads @@ They delete data @@ They block joins
+What does a clustered index determine? @@ The physical order of rows in the table @@ A separate lookup structure @@ Only unique values @@ Hash buckets
+What is normalization? @@ Organizing data to reduce redundancy @@ Adding redundant data @@ Encrypting data @@ Indexing every column
+What does First Normal Form (1NF) require? @@ Atomic values and no repeating groups @@ No partial dependencies @@ No transitive dependencies @@ Only one table
+What does Second Normal Form (2NF) require? @@ 1NF plus no partial dependency on a composite key @@ No transitive dependency @@ Atomic values only @@ BCNF
+What does Third Normal Form (3NF) require? @@ 2NF plus no transitive dependencies @@ Atomic values only @@ No partial dependencies only @@ No keys
+What is denormalization? @@ Deliberately adding redundancy to improve read performance @@ Removing all redundancy @@ Adding indexes @@ Encrypting columns
+What does ACID stand for? @@ Atomicity, Consistency, Isolation, Durability @@ Accuracy, Consistency, Integrity, Durability @@ Atomicity, Concurrency, Isolation, Data @@ Availability, Consistency, Isolation, Durability
+What does atomicity mean in a transaction? @@ All operations succeed or none do @@ Transactions run in isolation @@ Committed data is permanent @@ Data stays valid
+What does durability guarantee? @@ Committed data persists even after a failure @@ Transactions do not interfere @@ All-or-nothing execution @@ Valid data states only
+What does isolation guarantee? @@ Concurrent transactions do not interfere with each other @@ Committed data is permanent @@ All-or-nothing execution @@ Indexes are used
+What does COMMIT do? @@ Permanently saves the transaction's changes @@ Undoes changes @@ Starts a transaction @@ Locks the table
+What does ROLLBACK do? @@ Undoes uncommitted changes @@ Saves changes @@ Starts a transaction @@ Deletes the table
+What does SAVEPOINT do? @@ Marks a point inside a transaction to roll back to @@ Saves the table to disk @@ Creates a backup @@ Commits the transaction
+What is a deadlock? @@ Transactions waiting on each other's locks forever @@ A slow query @@ A syntax error @@ A missing index
+What is a trigger? @@ Code that runs automatically on table events @@ A manually run script @@ A view @@ An index
+What is a stored procedure? @@ Saved SQL code that is executed by name @@ A view @@ A table @@ An index
+How does a function differ from a stored procedure? @@ A function returns a value and can be used inside queries @@ They are identical @@ Procedures must return values @@ Functions cannot return values
+What does a cursor do? @@ Processes a result set row by row @@ Speeds up joins @@ Creates a view @@ Defines an index
+Which keyword creates an alias? @@ AS @@ ALIAS @@ NAME @@ LIKE
+What does a CASE expression do? @@ Adds conditional logic to a query @@ Creates a loop @@ Joins tables @@ Defines a table
+What does COALESCE return? @@ The first non-NULL argument @@ The number of NULLs @@ A concatenated string @@ The last argument
+What does IFNULL(a, b) do in MySQL? @@ Returns b if a is NULL, otherwise a @@ Checks whether a is NULL and deletes it @@ Counts NULLs @@ Joins a and b
+What does CONCAT() do? @@ Joins strings together @@ Splits strings @@ Counts characters @@ Compares strings
+What does UPPER() do? @@ Converts text to uppercase @@ Converts text to lowercase @@ Trims spaces @@ Counts characters
+Which function returns the length of a string in MySQL? @@ LENGTH() @@ COUNT() @@ MAX() @@ WIDTH()
+What does SUBSTRING() do? @@ Extracts part of a string @@ Replaces a string @@ Joins strings @@ Counts characters
+What does TRIM() do? @@ Removes leading and trailing spaces @@ Pads a string @@ Deletes rows @@ Converts to uppercase
+What does NOW() return? @@ The current date and time @@ Only the date @@ Only the time @@ The current year
+What does DATEDIFF() return? @@ The difference between two dates @@ The sum of two dates @@ A formatted date @@ The current year
+Which statement adds a column to an existing table? @@ ALTER TABLE ... ADD COLUMN @@ UPDATE TABLE ... ADD @@ CREATE COLUMN @@ INSERT COLUMN
+Which MySQL statement renames a table? @@ RENAME TABLE @@ CHANGE TABLE @@ ALTER NAME @@ MODIFY TABLE
+How can you find the second highest salary? @@ Use a subquery for the maximum below the overall maximum, or LIMIT with OFFSET @@ SELECT SECOND(salary) @@ Use MAX2(salary) @@ Use TOP 2 with no ordering
+How do you find duplicate values in a column? @@ GROUP BY the column with HAVING COUNT(*) > 1 @@ SELECT DISTINCT only @@ WHERE COUNT(*) > 1 @@ ORDER BY the column
+Which is an example of a window function? @@ ROW_NUMBER() OVER (ORDER BY col) @@ ROW() @@ NUMBER() @@ WINDOW()
+How does DENSE_RANK differ from RANK? @@ DENSE_RANK leaves no gaps after ties @@ They are identical @@ RANK leaves no gaps @@ DENSE_RANK ignores ties
+Which keyword starts a common table expression? @@ WITH @@ CTE @@ TEMP @@ USING
+Which clause is logically processed first in a SELECT query? @@ FROM @@ SELECT @@ WHERE @@ ORDER BY
+How do primary keys and unique keys differ? @@ A table has one primary key which cannot be NULL; it can have several unique keys @@ They are identical @@ A table can have several primary keys @@ Primary keys can contain duplicates
+What is a composite key? @@ A key made of two or more columns @@ A key spanning two tables @@ A single-column key @@ A hash key
+What is a candidate key? @@ A column set that could uniquely identify rows @@ A foreign key @@ An index @@ An alias
+Which example is a one-to-many relationship? @@ One customer has many orders @@ One person has one passport @@ Many students take many courses @@ One order has one invoice
+How is a many-to-many relationship implemented? @@ With a junction table @@ With a single foreign key @@ With a view @@ With an index
+What does an ER diagram show? @@ Entities and their relationships @@ SQL code @@ Query plans @@ Index structures
+What does ON DELETE CASCADE do? @@ Deletes child rows when the parent row is deleted @@ Blocks deleting the parent @@ Sets child values to NULL @@ Ignores the delete
+Which is generally more efficient for filtering plain rows, WHERE or HAVING? @@ WHERE, because it filters before grouping @@ HAVING @@ They are always identical @@ It depends on the column name

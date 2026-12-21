@@ -1,0 +1,100 @@
+What does HTML stand for? @@ HyperText Markup Language @@ HighText Machine Language @@ HyperTool Multi Language @@ Home Tool Markup Language
+Which tag defines the largest heading? @@ <h1> @@ <h6> @@ <head> @@ <heading>
+Which tag defines a paragraph? @@ <p> @@ <para> @@ <pg> @@ <text>
+Which tag inserts a line break? @@ <br> @@ <lb> @@ <break> @@ <nl>
+Which tag creates a hyperlink? @@ <a> @@ <link> @@ <href> @@ <url>
+Which attribute holds the destination URL of a link? @@ href @@ src @@ link @@ url
+Which tag embeds an image? @@ <img> @@ <image> @@ <pic> @@ <src>
+Which attribute specifies an image's file path? @@ src @@ href @@ link @@ path
+What is the purpose of the alt attribute? @@ Alternative text for accessibility @@ Alignment @@ Animation @@ Altitude
+Which tag creates an ordered list? @@ <ol> @@ <ul> @@ <li> @@ <dl>
+Which tag creates an unordered list? @@ <ul> @@ <ol> @@ <list> @@ <il>
+Which tag defines a list item? @@ <li> @@ <item> @@ <list> @@ <l>
+Which tag creates a table? @@ <table> @@ <tab> @@ <grid> @@ <tbl>
+Which tag defines a table row? @@ <tr> @@ <td> @@ <th> @@ <row>
+Which tag defines a table header cell? @@ <th> @@ <td> @@ <thead> @@ <head>
+What does the colspan attribute do? @@ Makes a cell span multiple columns @@ Makes a cell span multiple rows @@ Colors a column @@ Collapses borders
+Which tag creates a form? @@ <form> @@ <input> @@ <fieldset> @@ <submit>
+Which creates a single-line text input? @@ <input type="text"> @@ <text> @@ <input text> @@ <textfield>
+Which input type hides typed characters? @@ type="password" @@ type="hidden" @@ type="secret" @@ type="pass"
+Which input type creates a checkbox? @@ type="checkbox" @@ type="check" @@ type="tick" @@ type="box"
+How are radio buttons grouped together? @@ By sharing the same name attribute @@ By sharing the same id @@ By sharing the same class @@ By sharing the same value
+Which tag creates a dropdown list? @@ <select> @@ <dropdown> @@ <list> @@ <option> alone
+What is <textarea> used for? @@ Multi-line text input @@ Single-line input @@ Rich text editing @@ File upload
+What does the required attribute do? @@ Makes the field mandatory before submitting @@ Styles the field @@ Hides the field @@ Runs JavaScript
+What does the placeholder attribute provide? @@ Hint text shown in an empty input @@ A default value @@ A label @@ A tooltip
+Which attribute connects a <label> to an input? @@ for (matching the input's id) @@ name @@ class @@ value
+Which is the HTML5 doctype declaration? @@ <!DOCTYPE html> @@ <!DOCTYPE HTML5> @@ <html5> @@ <!HTML>
+What does the <head> element contain? @@ Metadata, title and links to resources @@ Visible page content @@ The footer @@ Images only
+What does the <title> element set? @@ The browser tab title @@ The main page heading @@ The footer text @@ The meta description
+What does <meta charset="UTF-8"> do? @@ Sets the character encoding @@ Sets the language @@ Adds a title @@ Sets the viewport
+What is the viewport meta tag used for? @@ Responsive scaling on mobile devices @@ Setting the encoding @@ Improving SEO @@ Adding security
+Which list contains only semantic HTML5 elements? @@ <header>, <nav>, <article>, <footer> @@ <div>, <span>, <b>, <i> @@ <font>, <center>, <big>, <marquee> @@ <table>, <tr>, <td>, <th>
+What kind of element is <div>? @@ A block-level container @@ An inline container @@ A semantic header @@ A link
+What kind of element is <span>? @@ An inline container @@ A block container @@ A table element @@ A list element
+What is the difference between block and inline elements? @@ Block elements start on a new line and take the full width @@ Inline elements start on a new line @@ There is no difference @@ Block elements can only contain text
+What is the difference between <strong> and <b>? @@ <strong> carries semantic importance @@ <b> carries semantic importance @@ They are identical @@ <strong> is deprecated
+What does <em> indicate? @@ Emphasis @@ Embedding @@ An empty element @@ An email address
+How do you write an HTML comment? @@ <!-- comment --> @@ // comment @@ /* comment */ @@ # comment
+Which attribute opens a link in a new tab? @@ target="_blank" @@ new="tab" @@ open="new" @@ target="new"
+Why add rel="noopener" to target="_blank" links? @@ To prevent the new page from accessing window.opener @@ To improve SEO @@ To change styling @@ To cache the page
+Which tag embeds a video? @@ <video> @@ <movie> @@ <media> @@ <vid>
+Which tag embeds audio? @@ <audio> @@ <sound> @@ <music> @@ <mp3>
+What does the <iframe> element do? @@ Embeds another web page @@ Displays an image @@ Creates a frame border @@ Creates a form
+What is the <canvas> element used for? @@ Drawing graphics with JavaScript @@ Displaying canvas fabric images @@ Page layout @@ Playing video
+What are data-* attributes for? @@ Storing custom data on elements @@ Connecting to databases @@ Creating data tables @@ Storing dates
+How do id and class differ? @@ id must be unique; class can be reused @@ They are identical @@ class must be unique @@ id can be reused
+Which attribute hides an element from rendering? @@ hidden @@ display @@ invisible @@ off
+Where is a <script> tag best placed, or given defer? @@ At the end of body, or in head with defer @@ Only in the head without attributes @@ Inside the CSS file @@ Anywhere with no effect
+What does the defer attribute do? @@ Runs the script after the HTML is parsed @@ Cancels the script @@ Runs it inline @@ Runs it before parsing
+Which tag links an external stylesheet? @@ <link rel="stylesheet" href="..."> @@ <css src="..."> @@ <style href="..."> @@ <script href="...">
+What does CSS stand for? @@ Cascading Style Sheets @@ Creative Style Sheets @@ Computer Style Sheets @@ Colorful Style Sheets
+Which attribute adds inline CSS to an element? @@ style @@ css @@ class @@ styles
+How do you select an element with class "box" in CSS? @@ .box @@ #box @@ box @@ *box
+How do you select an element with id "main" in CSS? @@ #main @@ .main @@ main @@ @main
+What does the universal selector do? @@ * selects all elements @@ # selects all ids @@ . selects all classes @@ & selects all links
+What does the selector div p select? @@ Every p inside a div @@ Only direct child p of div @@ The p next to div @@ Every div and every p
+What does the selector div > p select? @@ Direct child p elements of div @@ All descendant p elements @@ The adjacent sibling p @@ All div and p elements
+What does the selector h1 + p select? @@ A p immediately following an h1 @@ Every p inside h1 @@ Every h1 and p @@ The first p child of h1
+How do you apply one rule to multiple selectors? @@ Separate them with commas @@ Separate them with spaces @@ Join them with + @@ Join them with >
+Which selector styles an element on mouse hover? @@ :hover @@ ::hover @@ .hover @@ #hover
+Which syntax is a pseudo-element? @@ ::before @@ :hover @@ .before @@ #before
+Which has the highest specificity? @@ An inline style @@ A class selector @@ An element selector @@ The universal selector
+Which lists specificity from lowest to highest? @@ element, class, id @@ id, class, element @@ class, element, id @@ id, element, class
+What does !important do? @@ Overrides normal specificity rules @@ Disables a rule @@ Adds a comment @@ Shows a warning
+What is the box model order from the inside out? @@ content, padding, border, margin @@ margin, border, padding, content @@ content, margin, border, padding @@ border, content, padding, margin
+What does box-sizing: border-box do? @@ Includes padding and border in the element's width @@ Excludes padding and border @@ Adds margin to the width @@ Removes the border
+How do margin and padding differ? @@ Margin is outside the border; padding is inside @@ They are identical @@ Padding is outside the border @@ Margin is inside the border
+How do you horizontally center a block element with a set width? @@ margin: 0 auto @@ text-align: center on itself @@ float: center @@ position: center
+What is the difference between display: none and visibility: hidden? @@ none removes the element from layout; hidden keeps its space @@ They are identical @@ hidden removes the element from layout @@ none only hides colors
+What is the default value of the position property? @@ static @@ relative @@ absolute @@ fixed
+Relative to what is an absolutely positioned element placed? @@ The nearest positioned ancestor @@ Its parent always @@ The viewport always @@ Its sibling
+Relative to what is a fixed element positioned? @@ The viewport @@ Its parent @@ The document @@ Its sibling
+What does position: sticky do? @@ Switches between relative and fixed based on scroll @@ Always fixes the element @@ Removes it from flow @@ Makes it static
+To which elements does z-index apply? @@ Positioned elements (and flex/grid items) @@ Only static elements @@ Only text @@ Only images
+How do you create a flex container? @@ display: flex @@ flex: container @@ layout: flex @@ box: flex
+Which property aligns flex items along the main axis? @@ justify-content @@ align-items @@ align-content @@ flex-flow
+Which property aligns flex items along the cross axis? @@ align-items @@ justify-content @@ flex-direction @@ order
+What is the default value of flex-direction? @@ row @@ column @@ row-reverse @@ wrap
+What does flex-wrap: wrap allow? @@ Items to wrap onto multiple lines @@ Text to wrap around images @@ Borders to wrap @@ Grid creation
+What does flex: 1 typically mean? @@ The item grows to fill available space @@ The item is 1px wide @@ There is only 1 item @@ The item has order 1
+How do you create a grid container? @@ display: grid @@ grid: on @@ layout: grid @@ table: grid
+What does grid-template-columns define? @@ The columns of the grid @@ The rows of the grid @@ The gaps @@ The item order
+What does the gap property set? @@ Space between grid or flex items @@ The border width @@ The padding @@ The margin of the page
+What does the fr unit represent? @@ A fraction of the available space @@ A frame @@ A font ratio @@ A fixed length
+Which unit is relative to the root element's font size? @@ rem @@ em @@ px @@ pt
+Which unit is relative to the element's own font size? @@ em @@ rem @@ vw @@ px
+What does 1vh equal? @@ 1% of the viewport height @@ 1 visual height @@ 1 vertical hole @@ 1 value height
+What is the correct media query syntax? @@ @media (max-width: 600px) { } @@ @query (width: 600px) { } @@ @screen = 600px { } @@ @responsive 600px { }
+Which kind of media query does mobile-first design use? @@ min-width @@ max-width @@ print @@ No media queries
+Which are valid CSS color formats? @@ hex, rgb, hsl @@ cmyk, pantone @@ hsv only @@ binary
+What range does the opacity property accept? @@ 0 to 1 @@ 0 to 100 @@ 1 to 10 @@ -1 to 1
+What does the transition property do? @@ Animates property changes smoothly @@ Defines keyframes @@ Rotates elements @@ Filters images
+Which at-rule defines the steps of an animation? @@ @keyframes @@ @transition @@ @transform @@ @motion
+Which declaration rotates an element 45 degrees? @@ transform: rotate(45deg) @@ rotate: 45 @@ transform: spin(45) @@ turn: 45deg
+How do you declare a CSS custom property? @@ --main-color: red; @@ $main-color: red; @@ @main-color: red; @@ var main-color: red;
+How do you use a CSS custom property? @@ var(--main-color) @@ $(main-color) @@ --main-color @@ @main-color
+What does overflow: hidden do? @@ Clips content that overflows the box @@ Shows scrollbars @@ Hides the border @@ Shrinks the content
+What does text-align control? @@ Horizontal alignment of text @@ Vertical alignment @@ Font family @@ Border style
+Which numeric value of font-weight corresponds to bold? @@ 700 @@ 100 @@ 300 @@ 500
+What does object-fit: cover do? @@ Fills the box while keeping the aspect ratio, cropping if needed @@ Stretches the image @@ Shrinks the image to fit fully @@ Tiles the image

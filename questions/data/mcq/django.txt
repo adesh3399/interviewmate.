@@ -1,0 +1,100 @@
+What is Django? @@ A high-level Python web framework @@ A JavaScript library @@ A database engine @@ A CSS framework
+Which architectural pattern does Django follow? @@ MVT (Model-View-Template) @@ Strict MVC @@ MVVM @@ MVP
+Which command creates a new Django project? @@ django-admin startproject mysite @@ python manage.py startproject mysite @@ django new mysite @@ django create mysite
+Which command creates a new app inside a project? @@ python manage.py startapp blog @@ django-admin newapp blog @@ python manage.py createapp blog @@ pip install blog
+Which command starts the development server? @@ python manage.py runserver @@ django run @@ python manage.py serve @@ python run.py
+What is the default development server port? @@ 8000 @@ 80 @@ 5000 @@ 8080
+Which file holds project configuration? @@ settings.py @@ config.py @@ setup.py @@ django.ini
+What does INSTALLED_APPS contain? @@ The apps enabled in the project @@ The URL patterns @@ The database credentials @@ The templates
+Which command creates migration files from model changes? @@ makemigrations @@ migrate @@ syncdb @@ createdb
+Which command applies migrations to the database? @@ migrate @@ makemigrations @@ applydb @@ update
+Which command creates an admin account? @@ createsuperuser @@ adduser @@ createadmin @@ superuser
+How do you register a model in the admin site? @@ admin.site.register(Model) @@ admin.add(Model) @@ register(Model) @@ admin.model(Model)
+Which class do all Django models inherit from? @@ models.Model @@ db.Model @@ Base @@ Entity
+Which argument is required for a CharField? @@ max_length @@ default @@ null @@ blank
+Which field is meant for long text? @@ TextField @@ CharField @@ IntegerField @@ DateField
+Which field stores whole numbers? @@ IntegerField @@ DecimalField @@ CharField @@ BooleanField
+Is on_delete required for ForeignKey in modern Django? @@ Yes @@ No @@ Only with SQLite @@ Only for nullable keys
+Which field defines a many-to-many relation? @@ ManyToManyField @@ OneToOneField @@ ForeignKey @@ MultiField
+Which field defines a one-to-one relation? @@ OneToOneField @@ ManyToManyField @@ ForeignKey @@ SingleField
+How do null and blank differ? @@ null is database-level; blank is validation-level @@ They are identical @@ null is validation-level; blank is database-level @@ blank allows NULL in the database
+What does auto_now_add=True do? @@ Sets the timestamp when the object is first created @@ Updates the timestamp on every save @@ Deletes old rows @@ Adds a default value
+What does auto_now=True do? @@ Updates the timestamp every time the object is saved @@ Sets it only on creation @@ Deletes the row @@ Does nothing
+How do you retrieve all objects of a model? @@ Model.objects.all() @@ Model.all() @@ Model.get_all() @@ Model.select()
+How do you fetch one object by primary key? @@ Model.objects.get(pk=1) @@ Model.find(1) @@ Model.one(1) @@ Model.objects.one(1)
+What does get() raise when no row matches? @@ DoesNotExist @@ None @@ KeyError @@ Http404
+What does get() raise when several rows match? @@ MultipleObjectsReturned @@ DoesNotExist @@ The first row is returned @@ Nothing
+What does filter() return? @@ A QuerySet @@ A single object @@ A dict @@ A list only
+What does exclude() do? @@ Returns objects that do not match the condition @@ Returns matching objects @@ Orders objects @@ Counts objects
+How do you order a QuerySet in descending order by price? @@ order_by('-price') @@ order_by('price desc') @@ order_by(desc('price')) @@ sort('-price')
+Which method returns the number of rows in a QuerySet? @@ count() @@ len_rows() @@ total() @@ size()
+How do you create and save an object in one step? @@ Model.objects.create(...) @@ Model.new(...) @@ Model.insert(...) @@ Model.add(...)
+How do you save changes to an existing object? @@ obj.save() @@ obj.commit() @@ obj.write() @@ obj.update_db()
+How do you delete an object? @@ obj.delete() @@ obj.remove() @@ obj.drop() @@ obj.erase()
+Which lookup performs a case-sensitive containment check? @@ field__contains @@ field.contains @@ field->contains @@ field:contains
+Which lookup means greater than? @@ field__gt @@ field>gt @@ field.gt @@ field__greater
+What are Q objects used for? @@ Building complex queries with OR and AND @@ Asking questions @@ Queueing tasks @@ Quoting strings
+What are F expressions used for? @@ Referring to model field values inside queries @@ Filtering forms @@ Formatting files @@ Fetching foreign keys
+What does select_related() do? @@ Uses a SQL JOIN to fetch related ForeignKey or OneToOne objects in one query @@ Selects random rows @@ Caches templates @@ Creates an index
+What does prefetch_related() do? @@ Runs a separate query to fetch many-to-many or reverse relations efficiently @@ Uses a JOIN for foreign keys @@ Filters rows @@ Creates an index
+What is the N+1 query problem? @@ One query for the list plus one extra query per related object @@ A single slow query @@ A missing index @@ A join error
+What does aggregate() compute? @@ Summary values over the whole QuerySet @@ A value per row @@ A filter @@ An ordering
+What does annotate() do? @@ Adds a computed value to each object in the QuerySet @@ Returns one summary value @@ Filters rows @@ Deletes rows
+What does values() return? @@ A QuerySet of dictionaries @@ Model instances @@ A single value @@ A set of strings
+Which method runs a raw SQL query through a model? @@ Model.objects.raw() @@ Model.sql() @@ Model.query() @@ Model.execute()
+Which file usually defines an app's URL patterns? @@ urls.py @@ views.py @@ routes.py @@ paths.py
+Which function defines a URL route in modern Django? @@ path('route/', view, name='x') @@ route('route/', view) @@ add('route/', view) @@ url_map('route/', view)
+What does include() do in URL configuration? @@ Pulls in another URLconf @@ Imports a template @@ Loads static files @@ Includes a model
+Which path converter matches an integer? @@ <int:pk> @@ <pk:int> @@ {int:pk} @@ (int:pk)
+What is re_path() used for? @@ Defining routes with regular expressions @@ Redirecting URLs @@ Reversing URLs @@ Serving static files
+What is a URL name used with? @@ reverse() and the {% url %} tag @@ include() only @@ the ORM @@ migrations
+What must a Django view return? @@ An HttpResponse object @@ A template string only @@ A model instance @@ A dict
+What is the first argument of a function-based view? @@ request @@ response @@ self @@ url
+Which class is the base of class-based views? @@ View @@ Controller @@ Page @@ Handler
+What does ListView do? @@ Displays a list of objects @@ Displays one object @@ Handles a form @@ Deletes an object
+What does DetailView do? @@ Displays a single object @@ Displays a list @@ Handles a form @@ Deletes an object
+What does CreateView do? @@ Shows a form and creates a new object @@ Lists objects @@ Shows one object @@ Deletes an object
+What does render() do? @@ Renders a template with a context and returns an HttpResponse @@ Redirects to another URL @@ Returns JSON @@ Serves a file
+What does redirect() do? @@ Returns an HTTP redirect to another URL or view @@ Renders a template @@ Returns JSON @@ Serves a file
+What does get_object_or_404() do? @@ Returns the object or raises Http404 @@ Creates the object @@ Filters objects @@ Counts objects
+What does JsonResponse return? @@ A JSON-encoded HTTP response @@ An HTML page @@ An XML document @@ A file download
+How do you output a variable in a template? @@ {{ variable }} @@ {% variable %} @@ ${variable} @@ <%= variable %>
+How do you write a template tag? @@ {% tag %} @@ {{ tag }} @@ <% tag %> @@ [[ tag ]]
+What does {% extends %} do? @@ Inherits from a base template @@ Includes another template @@ Loads a tag library @@ Defines a loop
+What does {% block %} define? @@ An overridable section of a template @@ A loop @@ A variable @@ A filter
+What does {% include %} do? @@ Inserts another template at that spot @@ Inherits a base template @@ Loads static files @@ Defines a block
+Which tag loads static file support? @@ {% load static %} @@ {% static load %} @@ {% import static %} @@ {% use static %}
+How do you reference a static file in a template? @@ {% static 'css/style.css' %} @@ {{ static('css/style.css') }} @@ {% file 'css/style.css' %} @@ {% css 'style.css' %}
+Which tag adds CSRF protection to a POST form? @@ {% csrf_token %} @@ {{ csrf }} @@ {% csrf %} @@ {% token %}
+What does CSRF protection defend against? @@ Cross-site request forgery @@ Slow queries @@ Cache misses @@ File compression
+Which is a template filter that uppercases text? @@ {{ name|upper }} @@ {{ upper(name) }} @@ {% upper name %} @@ {{ name:upper }}
+Which expression supplies a fallback value in a template? @@ {{ value|default:"N/A" }} @@ {{ default(value) }} @@ {{ value or "N/A" }} @@ {{ value ?? "N/A" }}
+How do you loop over a list in a template? @@ {% for item in items %} @@ for item in items: @@ {{ for item in items }} @@ <for item in items>
+What does the {% empty %} tag do inside a for loop? @@ Renders when the list has no items @@ Ends the loop @@ Breaks the loop @@ Clears the list
+Which tag performs conditionals in templates? @@ {% if condition %} @@ {{ if condition }} @@ <if condition> @@ @if(condition)
+Which class do plain (non-model) forms inherit from? @@ forms.Form @@ models.Form @@ Form @@ Input
+What is a ModelForm? @@ A form generated from a model @@ A model generated from a form @@ A view @@ An admin class
+What does form.is_valid() do? @@ Runs validation and returns True or False @@ Saves the form @@ Renders the form @@ Clears the form
+Where is validated form data available? @@ form.cleaned_data @@ form.raw_data @@ request.cleaned @@ form.model
+What does ModelForm.save() do? @@ Creates or updates the model instance in the database @@ Validates the form @@ Renders the form @@ Clears the form
+What is the naming pattern for custom field validation methods? @@ clean_<fieldname>() @@ validate_<fieldname>() @@ check_<fieldname>() @@ verify_<fieldname>()
+Which function verifies a username and password? @@ authenticate() @@ login() @@ check_user() @@ verify_user()
+What does login(request, user) do? @@ Starts a session for the user @@ Verifies the password @@ Creates the user @@ Hashes the password
+What does logout() do? @@ Ends the user's session @@ Deletes the user @@ Clears the database @@ Locks the account
+What does the login_required decorator do? @@ Restricts a view to authenticated users @@ Checks admin permissions @@ Logs requests @@ Creates sessions
+How does Django store passwords? @@ As salted hashes @@ In plain text @@ As base64 @@ With reversible encryption
+What does create_user() do? @@ Creates a user with a hashed password @@ Creates a superuser @@ Creates a group @@ Creates a session
+What is request.user? @@ The currently authenticated user @@ The request body @@ The admin user @@ The session ID
+What does request.POST hold? @@ Submitted form data @@ Query string parameters @@ Cookies @@ Uploaded files
+What does request.GET hold? @@ Query string parameters @@ Submitted form data @@ Uploaded files @@ HTTP headers
+What does request.FILES hold? @@ Uploaded files @@ Form fields @@ Cookies @@ Headers
+Where does Django store sessions by default? @@ In the database @@ In cookies only @@ In memory only @@ In text files only
+What is middleware? @@ Hooks that process requests and responses globally @@ Views for the admin @@ Model managers @@ Form validators
+What are Django signals used for? @@ Notifying code when events such as post_save occur @@ Handling HTTP requests @@ Rendering forms @@ Defining URLs
+Which databases does Django's ORM officially support? @@ SQLite, PostgreSQL, MySQL and Oracle @@ Only SQLite @@ MongoDB natively @@ Excel files
+What should DEBUG be set to in production? @@ False @@ True @@ None @@ 1
+What does ALLOWED_HOSTS control? @@ Which host names the site may serve @@ Which IPs can open the admin @@ Which origins can call the API @@ Which DNS servers to use
+What does collectstatic do? @@ Gathers static files into STATIC_ROOT @@ Compresses static files @@ Deletes static files @@ Applies migrations
+What is Django REST framework used for? @@ Building web APIs @@ Designing templates @@ Managing the ORM @@ Styling admin
+What is a serializer in DRF? @@ It converts objects to and from formats like JSON @@ It defines URLs @@ It renders templates @@ It defines model fields
+Which class should Django test cases inherit from? @@ django.test.TestCase @@ django.Test @@ models.TestCase @@ pytest.Case

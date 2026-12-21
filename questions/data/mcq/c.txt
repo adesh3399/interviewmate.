@@ -1,0 +1,100 @@
+Which header file is needed for printf()? @@ stdio.h @@ stdlib.h @@ string.h @@ math.h
+What is the entry point of a C program? @@ main() @@ start() @@ begin() @@ run()
+What is the typical size of an int on modern systems? @@ 4 bytes @@ 2 bytes @@ 8 bytes @@ 1 byte
+What is the size of a char in C? @@ 1 byte @@ 2 bytes @@ 4 bytes @@ 8 bytes
+Which format specifier prints an int? @@ %d @@ %f @@ %c @@ %s
+Which format specifier prints a float? @@ %f @@ %d @@ %c @@ %x
+Which format specifier prints a single character? @@ %c @@ %s @@ %d @@ %ch
+Which format specifier prints a string? @@ %s @@ %c @@ %str @@ %d
+Which operator gives the address of a variable? @@ & @@ * @@ # @@ @
+Which operator dereferences a pointer? @@ * @@ & @@ -> @@ .
+What is a pointer? @@ A variable that stores a memory address @@ A function @@ A loop @@ An array type
+What does int *p; declare? @@ A pointer to an int @@ An int named p @@ An array of ints @@ A function
+What is the output?\nint a = 5;\nint *p = &a;\nprintf("%d", *p); @@ 5 @@ The address of a @@ 0 @@ A compile error
+At which index does a C array start? @@ 0 @@ 1 @@ -1 @@ It is configurable
+What does an array name represent in most expressions? @@ The address of its first element @@ Its last element @@ Its size @@ The value of its first element
+Which expression gives the number of elements in an array arr? @@ sizeof(arr) / sizeof(arr[0]) @@ sizeof(arr) @@ length(arr) @@ arr.size()
+Which declares an array of 5 ints? @@ int a[5]; @@ int[5] a; @@ array a(5); @@ int a = [5];
+What character terminates a C string? @@ '\0' @@ '\n' @@ ' ' @@ EOF
+Which function returns the length of a string? @@ strlen() @@ length() @@ sizeof() @@ strlength()
+Which function copies one string to another? @@ strcpy() @@ copy() @@ strcp() @@ memset()
+Which function compares two strings? @@ strcmp() @@ strcomp() @@ compare() @@ ==
+Which function appends one string to another? @@ strcat() @@ strjoin() @@ concat() @@ strapp()
+What does malloc() return? @@ A void pointer to the allocated memory @@ An int @@ A char @@ Nothing
+Which header declares malloc()? @@ stdlib.h @@ stdio.h @@ memory.h @@ string.h
+What does free() do? @@ Releases dynamically allocated memory @@ Allocates memory @@ Deletes a variable @@ Resets a pointer to NULL
+How does calloc() differ from malloc()? @@ It initializes the allocated memory to zero @@ It allocates less memory @@ It frees memory @@ It is faster
+What does realloc() do? @@ Resizes a previously allocated block @@ Allocates a new block only @@ Frees memory @@ Copies memory
+What is a memory leak? @@ Allocated memory that is never freed @@ An out-of-range array access @@ A null pointer @@ A stack overflow
+What is a dangling pointer? @@ A pointer to memory that has been freed @@ A NULL pointer @@ A void pointer @@ A const pointer
+What is a void pointer? @@ A generic pointer with no associated type @@ A pointer to nothing @@ A null pointer @@ A function pointer
+What is a struct used for? @@ Grouping variables of different types @@ Creating loops @@ Defining functions @@ Importing headers
+How do you access a member of a struct variable s? @@ s.member @@ s->member @@ s::member @@ s#member
+How do you access a member through a struct pointer p? @@ p->member @@ p.member @@ p::member @@ &p.member
+How does a union differ from a struct? @@ All members share the same memory @@ Members have separate memory @@ Unions cannot hold ints @@ They are the same
+What does enum do? @@ Assigns names to integer constants @@ Stores floats @@ Stores strings @@ Creates pointers
+What does typedef do? @@ Creates an alias for a type @@ Creates a variable @@ Defines a macro @@ Declares a function
+What does #define do? @@ Defines a macro @@ Declares a variable @@ Includes a file @@ Compiles a function
+What does #include do? @@ Inserts the contents of a header file @@ Defines a macro @@ Ends the program @@ Starts a loop
+Which is a preprocessor directive? @@ #ifdef @@ ifdef @@ @ifdef @@ $ifdef
+What does a static local variable do? @@ Keeps its value between function calls @@ Resets on every call @@ Becomes global @@ Becomes constant
+What does the extern keyword do? @@ Declares a variable defined in another file @@ Defines a new variable @@ Frees a variable @@ Makes a variable inline
+What does the const keyword do? @@ Makes a variable read-only @@ Makes it static @@ Makes it global @@ Makes it volatile
+What does volatile tell the compiler? @@ The value may change unexpectedly, so do not optimize it away @@ The value is constant @@ The variable is fast @@ The variable is static
+Which loop tests its condition after executing the body? @@ do-while @@ while @@ for @@ foreach
+What does break do inside a loop? @@ Exits the loop @@ Skips to the next iteration @@ Ends the program @@ Returns from the function
+What does continue do inside a loop? @@ Skips to the next iteration @@ Exits the loop @@ Ends the program @@ Restarts the program
+What kind of value must a switch case label be? @@ A constant integral expression @@ A float @@ A string @@ A variable
+What is the output of printf("%d", 5 / 2);? @@ 2 @@ 2.5 @@ 3 @@ 2.0
+What is the output of printf("%f", 5 / 2.0);? @@ 2.500000 @@ 2 @@ 2.5 @@ 3
+What is the output of printf("%d", 7 % 3);? @@ 1 @@ 2 @@ 0 @@ 3
+What is the output?\nint x = 5;\nprintf("%d", x++); @@ 5 @@ 6 @@ 4 @@ 7
+What is the output?\nint x = 5;\nprintf("%d", ++x); @@ 6 @@ 5 @@ 4 @@ 7
+What is the output of printf("%d", 'A');? @@ 65 @@ A @@ 97 @@ 0
+What is the output of printf("%c", 65);? @@ A @@ 65 @@ a @@ A compile error
+What is the output of printf("%d", 10 > 5);? @@ 1 @@ 0 @@ true @@ 10
+What is the output of printf("%d", !0);? @@ 1 @@ 0 @@ -1 @@ A compile error
+What is the value of 3 & 1? @@ 1 @@ 3 @@ 0 @@ 2
+What is the value of 5 | 2? @@ 7 @@ 10 @@ 2 @@ 3
+What is the value of 5 ^ 1? @@ 4 @@ 5 @@ 6 @@ 1
+What is the value of 1 << 3? @@ 8 @@ 3 @@ 4 @@ 16
+What is the value of 16 >> 2? @@ 4 @@ 8 @@ 2 @@ 64
+What is the value of ~0 in a signed int? @@ -1 @@ 0 @@ 1 @@ 255
+Which function reads formatted input from the keyboard? @@ scanf() @@ input() @@ read() @@ cin
+Why does scanf("%d", &x) need the & operator? @@ scanf needs the address to store the value @@ To dereference x @@ To compare x @@ To print x
+Why is gets() considered unsafe? @@ It does no bounds checking and can overflow buffers @@ It is slow @@ It needs an ampersand @@ It prints extra characters
+Which function is the safer replacement for gets()? @@ fgets() @@ getch() @@ puts() @@ read()
+Which function opens a file? @@ fopen() @@ open_file() @@ fileopen() @@ fread()
+What does fclose() do? @@ Closes an open file @@ Deletes a file @@ Reads a file @@ Renames a file
+What does the file mode "r" mean? @@ Read @@ Write @@ Append @@ Binary
+What does the file mode "w" do to an existing file? @@ Truncates it to zero length @@ Appends to it @@ Reads it @@ Leaves it unchanged
+What does the file mode "a" mean? @@ Append @@ Write from the start @@ Read @@ Binary
+What does fprintf() do? @@ Writes formatted output to a file @@ Reads from a file @@ Prints only to the screen @@ Closes a file
+What does EOF stand for? @@ End Of File @@ End Of Function @@ Error On File @@ Extra Output Flag
+What is recursion? @@ A function calling itself @@ A loop construct @@ A macro @@ A pointer type
+What must every recursive function have? @@ A base case @@ A pointer @@ An array @@ A macro
+What commonly causes a stack overflow? @@ Infinite or very deep recursion @@ Freeing memory twice @@ A wrong format specifier @@ A missing semicolon
+What is a function prototype? @@ A declaration of a function before it is used @@ The function body @@ A function call @@ A macro
+How are arguments passed in C by default? @@ By value @@ By reference @@ By name @@ By pointer always
+How can a function modify a caller's variable? @@ By receiving a pointer to it @@ By returning void @@ By using const @@ By using static
+How is an array passed to a function? @@ As a pointer to its first element @@ As a full copy @@ As a struct @@ As a string
+How do you declare a 2D array of 3 rows and 4 columns? @@ int a[3][4]; @@ int a[3,4]; @@ int a(3)(4); @@ int[3][4] a;
+What is a[i] equivalent to? @@ *(a + i) @@ &(a + i) @@ a * i @@ a->i
+What does p++ do for an int pointer p? @@ Advances it by sizeof(int) bytes @@ Advances it by 1 byte @@ Advances it by 4 bytes always @@ Does nothing
+What is a function pointer? @@ A pointer that stores the address of a function @@ A function that returns a pointer @@ A pointer to an array @@ A macro
+What does int *f(); declare? @@ A function returning an int pointer @@ A pointer to a function @@ An array of pointers @@ A pointer to an int
+Which of these is a C keyword? @@ auto @@ string @@ class @@ boolean
+Which character cannot start an identifier? @@ A digit @@ An underscore @@ A lowercase letter @@ An uppercase letter
+Which is a valid variable name in C? @@ _count @@ 2count @@ my-var @@ int
+What happens on signed integer overflow in C? @@ Undefined behavior @@ It wraps around safely @@ It raises an error @@ It becomes zero
+What is the difference between ++x and x++? @@ ++x increments before use; x++ increments after use @@ They are identical @@ x++ increments before use @@ ++x never changes x
+In what order does C compilation happen? @@ Preprocess, compile, assemble, link @@ Link, compile, preprocess @@ Compile, preprocess, link @@ Assemble, link, compile
+What does the -o option of gcc do? @@ Names the output file @@ Optimizes the code @@ Enables warnings @@ Adds debug info
+What typically causes a segmentation fault? @@ Accessing invalid memory @@ A syntax error @@ A missing header @@ A float rounding error
+Which memory region holds malloc-ed memory? @@ Heap @@ Stack @@ Data segment @@ Registers
+Where are local variables usually stored? @@ Stack @@ Heap @@ Data segment @@ Registers only
+Where are initialized global variables usually stored? @@ Data segment @@ Stack @@ Heap @@ Cache
+What does the sizeof operator return? @@ The size in bytes of a type or variable @@ The number of array elements @@ The value of a variable @@ The address of a variable
+What is the output of printf("%d", sizeof(char));? @@ 1 @@ 2 @@ 4 @@ 8
+Which function writes a string followed by a newline to stdout? @@ puts() @@ gets() @@ scanf() @@ getchar()
+What is the result of 10 / 3 when both operands are ints? @@ 3 @@ 3.33 @@ 4 @@ 3.0

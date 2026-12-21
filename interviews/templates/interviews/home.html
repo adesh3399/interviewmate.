@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Mock interview{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Mock <span class="gradient-text">interview</span></h1>
+  <p class="muted">{{ total }} questions across languages, databases, tools and domains. Answer in your own words, then compare with the model answer and rate yourself.</p></div>
+  <input id="q" class="search" type="search" placeholder="🔍  Search topics (e.g. Docker, HR)..."></div>
+<div class="chips" id="chips"><button class="chip active" data-k="all">All</button>{% for g in groups %}<button class="chip" data-k="{{ g.key }}">{{ g.icon }} {{ g.label }}</button>{% endfor %}</div>
+<div class="row" style="margin-bottom:1rem"><b>Questions per interview:</b><select id="count" class="input">{% for n in sizes %}<option value="{{ n }}" {% if n == 5 %}selected{% endif %}>{{ n }} questions</option>{% endfor %}</select></div>
+{% for g in groups %}<section data-group="{{ g.key }}"><h2 class="section-title">{{ g.icon }} {{ g.label }}</h2><div class="grid g4">
+  {% for c in g.items %}<div class="card hover reveal" data-name="{{ c.name|lower }}"><div style="font-size:1.8rem">{{ c.icon }}</div><h3 style="margin-top:.4rem">{{ c.name }}</h3>
+    <p class="small muted">{{ c.n }} questions</p>
+    <form method="post" action="{% url 'interviews:start' c.slug %}">{% csrf_token %}<input type="hidden" name="count" class="count-input" value="5"><button class="btn sm block" type="submit">Start interview</button></form></div>{% endfor %}
+</div></section>{% endfor %}
+{% if past %}<h2 class="section-title">🕘 Your past interviews</h2><div class="card"><table>
+{% for i in past %}<tr><td><b>{{ i.category.icon }} {{ i.category.name }}</b></td><td class="muted">{{ i.started_at|date:"d M Y, H:i" }}</td>
+<td>{% if i.status == 'D' %}<span class="badge ok">Completed{% if i.average_rating %} · {{ i.average_rating }}/5{% endif %}</span>{% elif i.status == 'R' %}<span class="badge M">Needs review</span>{% else %}<span class="badge">In progress</span>{% endif %}</td>
+<td><a href="{% if i.status == 'P' %}{% url 'interviews:answer' i.pk %}{% else %}{% url 'interviews:review' i.pk %}{% endif %}">Open →</a></td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}
+{% block scripts %}<script>
+const q=document.getElementById('q'),chips=document.getElementById('chips'),cnt=document.getElementById('count');let kind='all';
+function apply(){const t=q.value.trim().toLowerCase();document.querySelectorAll('[data-group]').forEach(s=>{let any=false;s.querySelectorAll('[data-name]').forEach(c=>{const ok=(kind==='all'||s.dataset.group===kind)&&c.dataset.name.includes(t);c.style.display=ok?'':'none';any=any||ok;});s.style.display=any?'':'none';});}
+q.addEventListener('input',apply);chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');kind=b.dataset.k;apply();});
+function sync(){document.querySelectorAll('.count-input').forEach(i=>i.value=cnt.value);}cnt.addEventListener('change',sync);sync();
+</script>{% endblock %}

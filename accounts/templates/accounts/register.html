@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Sign up{% endblock %}
+{% block body %}
+<div class="auth">
+  {% include "includes/auth_art.html" %}
+  <section class="auth-form-wrap"><div class="auth-card">
+    <div class="auth-tabs"><a href="{% url 'login' %}">Log in</a><a class="on" href="{% url 'register' %}">Sign up</a></div>
+    <h2>Create your account 🚀</h2>
+    <p class="muted">Free forever. Takes less than a minute.</p>
+    {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors.0 }}</div>{% endif %}
+    <form method="post" data-loading novalidate>{% csrf_token %}
+      {% include "includes/field.html" with field=form.first_name %}
+      {% include "includes/field.html" with field=form.username %}
+      {% include "includes/field.html" with field=form.email %}
+      {% include "includes/field.html" with field=form.password1 %}
+      <div class="meter"><span></span></div><div class="meter-label"></div>
+      <div class="rules"><span class="rule" data-r="len">8+ characters</span><span class="rule" data-r="up">Uppercase</span><span class="rule" data-r="num">Number</span><span class="rule" data-r="sym">Symbol</span></div>
+      <div style="height:.9rem"></div>
+      {% include "includes/field.html" with field=form.password2 %}
+      <p id="match-msg" class="field-hint" style="margin-top:-.6rem;font-weight:700"></p>
+      <button class="btn block" type="submit">Create account →</button>
+    </form>
+    <p class="center muted small" style="margin-top:1.2rem">Already registered? <a href="{% url 'login' %}"><b>Log in</b></a></p>
+  </div></section>
+</div>
+{% endblock %}
